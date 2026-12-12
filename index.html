@@ -52,7 +52,7 @@
       </div>
       <div class="flex items-center gap-2">
         <a href="#bookingSection" class="px-3 py-1.5 rounded-full bg-softPink text-choco text-xs font-medium hover:bg-pinkAccent transition">จองคิวเลย</a>
-        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-full bg-creamDark text-latteDark text-xs font-medium border border-latte/30">Admin</button>
+        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-full bg-creamDark text-latteDark text-xs font-medium border border-latte/30 hover:bg-latte/20 transition">Admin</button>
       </div>
     </div>
   </header>
@@ -234,71 +234,248 @@
 
   </main>
 
-  <!-- Summary Modal (เพิ่มข้อความ แคปส่งร้าน) -->
-  <div id="summaryModal" class="fixed inset-0 bg-choco/50 z-40 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-xl">
-      <div class="text-center mb-3">
+  <!-- Summary Modal (รูปแบบละเอียด แยกบรรทัดครบ + แคปส่งร้าน) -->
+  <div id="summaryModal" class="fixed inset-0 bg-choco/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pinkAccent">
+      <div class="text-center mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-softPink flex items-center justify-center mx-auto mb-2">
+          <i data-lucide="receipt-text" class="w-6 h-6 text-pinkDeep"></i>
+        </div>
         <h3 class="text-lg font-semibold text-choco">สรุปรายการสั่งจอง <span class="text-pinkDeep">(แคปส่งร้าน)</span></h3>
-        <p class="text-[11px] text-latteDark">ตรวจสอบข้อมูลและกดยืนยันการสั่งด้านล่าง</p>
+        <p class="text-xs text-latteDark">กรุณาตรวจสอบข้อมูลให้ถูกต้องก่อนกดยืนยัน</p>
       </div>
-      <div class="bg-cream rounded-2xl p-3.5 space-y-2 text-xs">
-        <div class="flex justify-between"><span class="text-latteDark">ชื่อผู้จอง:</span><strong id="sumCustomerName"></strong></div>
-        <div class="flex justify-between"><span class="text-latteDark">จุดนัดรับ:</span><strong id="sumPickupLocation"></strong></div>
-        <div class="flex justify-between"><span class="text-latteDark">รุ่นกล้อง:</span><strong id="sumCamera"></strong></div>
-        <div class="flex justify-between"><span class="text-latteDark">วันที่เช่า:</span><strong id="sumDate"></strong></div>
-        <div class="flex justify-between"><span class="text-latteDark">เวลา:</span><strong id="sumTimeRange"></strong></div>
-        <div class="flex justify-between"><span class="text-latteDark">IG / เบอร์โทร:</span><span id="sumContact"></span></div>
-        <hr>
-        <div class="flex justify-between text-sm"><span class="font-semibold">ยอดชำระรวม:</span><strong id="sumPrice" class="text-pinkDeep"></strong></div>
+
+      <div class="bg-cream rounded-2xl p-4 space-y-2.5 text-sm border border-creamDark">
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">ชื่อผู้จอง:</span>
+          <span id="sumCustomerName" class="font-semibold text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">จุดนัดรับ:</span>
+          <span id="sumPickupLocation" class="font-medium text-pinkDeep text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">รุ่นกล้อง:</span>
+          <span id="sumCamera" class="font-semibold text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">วันที่เช่า:</span>
+          <span id="sumDate" class="font-medium text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">ช่วงเวลา:</span>
+          <span id="sumTimeRange" class="font-medium text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">แพ็กเกจระยะเวลา:</span>
+          <span id="sumDuration" class="font-medium text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">Instagram:</span>
+          <span id="sumIg" class="font-medium text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">เบอร์โทรศัพท์:</span>
+          <span id="sumPhone" class="font-medium text-choco text-right"></span>
+        </div>
+        <hr class="border-latte/30">
+        <div class="flex justify-between items-center pt-1">
+          <span class="font-semibold text-choco">ยอดชำระรวม:</span>
+          <span id="sumPrice" class="text-xl font-bold text-pinkDeep"></span>
+        </div>
       </div>
-      <div class="grid grid-cols-2 gap-2.5 mt-4">
-        <button onclick="closeSummaryModal()" class="py-2.5 rounded-xl border border-latte text-xs font-medium">แก้ไข</button>
-        <button id="confirmFinalBtn" onclick="submitBookingToServer()" class="py-2.5 rounded-xl bg-pinkDeep text-white text-xs font-medium">ยืนยันการสั่ง</button>
+
+      <div class="grid grid-cols-2 gap-3 mt-5">
+        <button onclick="closeSummaryModal()" class="py-2.5 rounded-xl border border-latte text-latteDark hover:bg-creamDark text-sm font-medium transition">
+          แก้ไขข้อมูล
+        </button>
+        <button id="confirmFinalBtn" onclick="submitBookingToServer()" class="py-2.5 rounded-xl bg-pinkDeep hover:bg-latteDark text-white text-sm font-medium shadow transition">
+          ยืนยันการสั่ง
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Success Modal (เพิ่มข้อความ แคปส่งร้าน) -->
-  <div id="successModal" class="fixed inset-0 bg-choco/50 z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-xl border-2 border-pinkAccent">
-      <h3 class="text-lg font-semibold text-choco">จองคิวสำเร็จแล้ว! <span class="text-pinkDeep">(แคปส่งร้าน)</span></h3>
-      <p class="text-xs text-latteDark mt-1.5">เลขคิวของคุณคือ <strong id="successBookingId" class="text-pinkDeep text-lg"></strong></p>
-      <p class="text-xs text-choco font-medium mt-2.5 bg-softPink/70 p-3 rounded-xl">📸 กรุณาแคปหน้าจอนี้ส่งให้ทางร้านทาง IG เพื่อยืนยันคิวนัดรับกล้องนะคะ</p>
-      <button onclick="closeSuccessModal()" class="mt-4 w-full py-2.5 rounded-xl bg-latteDark text-white text-xs font-medium">ตกลง</button>
+  <!-- Success Modal (แสดงเลขคิว + สรุปรายละเอียดทั้งหมดครบถ้วน + แคปส่งร้าน) -->
+  <div id="successModal" class="fixed inset-0 bg-choco/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-pinkAccent my-auto">
+      <div class="text-center mb-3">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-2">
+          <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-choco">จองคิวสำเร็จแล้ว! <span class="text-pinkDeep">(แคปส่งร้าน)</span></h3>
+        <div class="mt-2 inline-block px-4 py-1.5 rounded-2xl bg-softPink border border-pinkAccent">
+          <span class="text-xs text-latteDark block">เลขคิวของคุณคือ</span>
+          <strong id="successBookingId" class="text-2xl font-bold text-pinkDeep tracking-wide"></strong>
+        </div>
+      </div>
+
+      <!-- กล่องสรุปรายการในหน้าสำเร็จ สำหรับแคปส่งร้าน -->
+      <div class="bg-cream rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm border border-creamDark">
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">ชื่อผู้จอง:</span>
+          <span id="sucCustomerName" class="font-semibold text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">จุดนัดรับ:</span>
+          <span id="sucPickupLocation" class="font-medium text-pinkDeep text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">รุ่นกล้อง:</span>
+          <span id="sucCamera" class="font-semibold text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">วันที่เช่า:</span>
+          <span id="sucDate" class="font-medium text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">ช่วงเวลา:</span>
+          <span id="sucTimeRange" class="font-medium text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">แพ็กเกจระยะเวลา:</span>
+          <span id="sucDuration" class="font-medium text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">Instagram:</span>
+          <span id="sucIg" class="font-medium text-choco text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-latteDark shrink-0">เบอร์โทรศัพท์:</span>
+          <span id="sucPhone" class="font-medium text-choco text-right"></span>
+        </div>
+        <hr class="border-latte/30">
+        <div class="flex justify-between items-center pt-0.5">
+          <span class="font-semibold text-choco">ยอดชำระรวม:</span>
+          <span id="sucPrice" class="text-base font-bold text-pinkDeep"></span>
+        </div>
+      </div>
+
+      <p class="text-xs text-choco font-medium mt-3 bg-softPink/70 p-2.5 rounded-xl text-center">
+        📸 กรุณาแคปหน้าจอนี้ส่งให้ทางร้านทาง IG เพื่อยืนยันคิวนัดรับกล้องนะคะ
+      </p>
+
+      <button onclick="closeSuccessModal()" class="mt-4 w-full py-2.5 rounded-xl bg-latteDark hover:bg-choco text-white text-sm font-medium transition">
+        ตกลง / กลับหน้าหลัก
+      </button>
     </div>
   </div>
 
-  <!-- Admin Modal -->
-  <div id="adminModal" class="fixed inset-0 bg-choco/60 z-50 hidden items-center justify-center p-4">
-    <div id="adminLoginBox" class="bg-white rounded-3xl max-w-sm w-full p-5">
-      <div class="flex justify-between items-center mb-3">
-        <h3 class="text-base font-semibold">เข้าสู่ระบบเจ้าของร้าน</h3>
-        <button onclick="closeAdminModal()"><i data-lucide="x" class="w-4 h-4"></i></button>
+  <!-- Admin Modal (ระบบจัดการคิวเต็มรูปแบบ) -->
+  <div id="adminModal" class="fixed inset-0 bg-choco/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <!-- Login Box -->
+    <div id="adminLoginBox" class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold text-choco">เข้าสู่ระบบเจ้าของร้าน</h3>
+        <button onclick="closeAdminModal()" class="p-1 text-latteDark hover:text-choco"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
-        <input type="text" id="adminUser" required autocomplete="off" placeholder="Username" class="w-full px-3 py-2 rounded-xl border text-sm">
-        <input type="password" id="adminPass" required autocomplete="new-password" placeholder="Password" class="w-full px-3 py-2 rounded-xl border text-sm">
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-choco mb-1">Username</label>
+          <input type="text" id="adminUser" required autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-latte/50 text-sm focus:outline-none focus:border-pinkDeep">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-choco mb-1">Password</label>
+          <input type="password" id="adminPass" required autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-xl border border-latte/50 text-sm focus:outline-none focus:border-pinkDeep">
+        </div>
         <p id="adminLoginError" class="text-xs text-rose-500 hidden"></p>
-        <button type="submit" id="adminLoginBtn" class="w-full py-2.5 rounded-xl bg-latteDark text-white text-sm">เข้าสู่ระบบ</button>
+        <button type="submit" id="adminLoginBtn" class="w-full py-2.5 rounded-xl bg-latteDark hover:bg-choco text-white text-sm font-medium transition">เข้าสู่ระบบ</button>
       </form>
     </div>
 
-    <div id="adminDashboardBox" class="hidden bg-white rounded-3xl max-w-5xl w-full max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="p-4 bg-softPink flex justify-between items-center">
-        <h3 class="text-base font-semibold">จัดการคิวทั้งหมด (Admin)</h3>
-        <button onclick="closeAdminModal()" class="p-1 bg-white rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <!-- Admin Dashboard Box -->
+    <div id="adminDashboardBox" class="hidden bg-white rounded-3xl max-w-6xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 bg-softPink border-b border-pinkAccent/50 flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-semibold text-choco flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-5 h-5 text-pinkDeep"></i>
+            ระบบจัดการคิวทั้งหมด (Admin)
+          </h3>
+          <p class="text-xs text-latteDark">ตรวจสอบรายละเอียด เปลี่ยนสถานะ หรือเลื่อนวัน-เวลาจองได้ทันที</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="fetchBookingsData()" class="px-3 py-1.5 rounded-xl bg-white text-latteDark text-xs font-medium hover:bg-cream flex items-center gap-1 shadow-xs">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> รีเฟรชข้อมูล
+          </button>
+          <button onclick="closeAdminModal()" class="p-2 rounded-xl bg-white text-choco hover:bg-rose-50">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
       </div>
-      <div class="p-4 overflow-auto">
-        <table class="w-full text-left text-xs border-collapse">
+
+      <!-- แถบสถิติสรุปยอดคิว & ตัวกรองค้นหา -->
+      <div class="p-4 bg-cream/70 border-b border-creamDark space-y-3">
+        <div id="adminStatsBar" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs"></div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-grow">
+            <input type="text" id="adminSearchInput" oninput="renderAdminTable()" placeholder="ค้นหาเลขคิว, ชื่อผู้จอง, IG, เบอร์โทร หรือจุดนัดรับ..." class="w-full pl-3.5 pr-3 py-2 rounded-xl border border-latte/50 bg-white text-xs focus:outline-none focus:border-pinkDeep">
+          </div>
+          <select id="adminStatusFilter" onchange="renderAdminTable()" class="px-3 py-2 rounded-xl border border-latte/50 bg-white text-xs text-choco focus:outline-none">
+            <option value="ALL">แสดงทุกสถานะ</option>
+            <option value="รอดำเนินการ">รอดำเนินการ</option>
+            <option value="ยืนยันแล้ว">ยืนยันแล้ว</option>
+            <option value="คืนกล้องแล้ว">คืนกล้องแล้ว</option>
+            <option value="ยกเลิก">ยกเลิก</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ตารางข้อมูลคิว -->
+      <div class="p-4 overflow-auto flex-grow">
+        <table class="w-full text-left text-xs border-collapse min-w-[850px]">
           <thead>
-            <tr class="bg-creamDark">
-              <th class="p-2">เลขคิว</th><th class="p-2">ผู้จอง / จุดนัดรับ</th><th class="p-2">กล้อง</th>
-              <th class="p-2">วันที่</th><th class="p-2">เวลา</th><th class="p-2">ติดต่อ</th><th class="p-2">สถานะ</th>
+            <tr class="bg-creamDark text-choco border-b border-latte/30">
+              <th class="p-2.5 rounded-tl-xl">เลขคิว / เวลาจอง</th>
+              <th class="p-2.5">ผู้จอง / จุดนัดรับ</th>
+              <th class="p-2.5">รุ่นกล้อง</th>
+              <th class="p-2.5">วันที่ / เวลาเช่า</th>
+              <th class="p-2.5">แพ็กเกจ / ราคา</th>
+              <th class="p-2.5">IG / เบอร์โทร</th>
+              <th class="p-2.5">สถานะ</th>
+              <th class="p-2.5 rounded-tr-xl text-center">จัดการ</th>
             </tr>
           </thead>
-          <tbody id="adminTableBody" class="divide-y"></tbody>
+          <tbody id="adminTableBody" class="divide-y divide-creamDark"></tbody>
         </table>
       </div>
+    </div>
+  </div>
+
+  <!-- Admin Edit Schedule Modal -->
+  <div id="adminEditModal" class="fixed inset-0 bg-choco/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-pinkAccent">
+      <div class="flex justify-between items-center mb-3 pb-2 border-b border-creamDark">
+        <h3 class="text-base font-semibold text-choco">แก้ไขวัน-เวลาจอง (<span id="editBookingIdTitle" class="text-pinkDeep"></span>)</h3>
+        <button onclick="closeAdminEditModal()" class="text-latteDark hover:text-choco"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="submitAdminEditSchedule(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editBookingIdInput">
+        <div>
+          <label class="block font-medium text-choco mb-1">วันที่เช่าใหม่ (ธ.ค. 2569)</label>
+          <input type="date" id="editRentDateInput" min="2026-12-01" max="2026-12-31" required class="w-full px-3 py-2 rounded-xl border border-latte/50">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-medium text-choco mb-1">เวลาเริ่มรับกล้องใหม่</label>
+            <select id="editStartTimeInput" required class="w-full px-3 py-2 rounded-xl border border-latte/50 bg-white"></select>
+          </div>
+          <div>
+            <label class="block font-medium text-choco mb-1">แพ็กเกจระยะเวลา</label>
+            <select id="editDurationInput" required class="w-full px-3 py-2 rounded-xl border border-latte/50 bg-white">
+              <option value="30">30 นาที — 25฿</option>
+              <option value="60">1 ชั่วโมง — 45฿</option>
+              <option value="120">2 ชั่วโมง — 69฿</option>
+              <option value="180">3 ชั่วโมง — 89฿</option>
+              <option value="240">4 ชั่วโมง — 109฿</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button type="button" onclick="closeAdminEditModal()" class="py-2 rounded-xl border border-latte text-latteDark font-medium">ยกเลิก</button>
+          <button type="submit" id="saveAdminEditBtn" class="py-2 rounded-xl bg-pinkDeep text-white font-medium">บันทึกการแก้ไข</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -359,6 +536,13 @@
       } else if (payload.action === 'updateStatus') {
         url.searchParams.set('bookingId', payload.bookingId);
         url.searchParams.set('status', payload.status);
+      } else if (payload.action === 'editSchedule') {
+        url.searchParams.set('bookingId', payload.bookingId);
+        url.searchParams.set('newDate', payload.newDate);
+        url.searchParams.set('newStartTime', payload.newStartTime);
+        url.searchParams.set('newEndTime', payload.newEndTime);
+        url.searchParams.set('newDurationLabel', payload.newDurationLabel);
+        url.searchParams.set('newPrice', payload.newPrice);
       }
 
       const res = await fetch(url.toString());
@@ -398,6 +582,7 @@
         html += `<option value="${t}">${t} น.</option>`;
       }
       document.getElementById('startTimeInput').innerHTML = html;
+      document.getElementById('editStartTimeInput').innerHTML = html;
     }
 
     function timeToMinutes(t) { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; }
@@ -550,7 +735,9 @@
       document.getElementById('sumCamera').textContent = pendingOrder.cameraModel;
       document.getElementById('sumDate').textContent = formatThaiDate(pendingOrder.rentDate);
       document.getElementById('sumTimeRange').textContent = `${pendingOrder.startTime} - ${pendingOrder.endTime} น.`;
-      document.getElementById('sumContact').textContent = `${pendingOrder.igAccount} / ${pendingOrder.phone}`;
+      document.getElementById('sumDuration').textContent = pendingOrder.durationLabel;
+      document.getElementById('sumIg').textContent = pendingOrder.igAccount;
+      document.getElementById('sumPhone').textContent = pendingOrder.phone;
       document.getElementById('sumPrice').textContent = `${pendingOrder.price} บาท`;
       document.getElementById('summaryModal').classList.replace('hidden', 'flex');
     }
@@ -567,10 +754,21 @@
         closeSummaryModal();
 
         if (res.success) {
+          // เติมข้อมูลครบถ้วนลงหน้าต่างจองสำเร็จ (สำหรับแคปส่งร้าน)
+          document.getElementById('successBookingId').textContent = res.bookingId;
+          document.getElementById('sucCustomerName').textContent = pendingOrder.customerName;
+          document.getElementById('sucPickupLocation').textContent = pendingOrder.pickupLocation;
+          document.getElementById('sucCamera').textContent = pendingOrder.cameraModel;
+          document.getElementById('sucDate').textContent = formatThaiDate(pendingOrder.rentDate);
+          document.getElementById('sucTimeRange').textContent = `${pendingOrder.startTime} - ${pendingOrder.endTime} น.`;
+          document.getElementById('sucDuration').textContent = pendingOrder.durationLabel;
+          document.getElementById('sucIg').textContent = pendingOrder.igAccount;
+          document.getElementById('sucPhone').textContent = pendingOrder.phone;
+          document.getElementById('sucPrice').textContent = `${pendingOrder.price} บาท`;
+
           document.getElementById('bookingForm').reset();
           document.getElementById('selectedCameraInput').value = selectedCamera;
           document.getElementById('rentDateInput').value = pendingOrder.rentDate;
-          document.getElementById('successBookingId').textContent = res.bookingId;
           document.getElementById('successModal').classList.replace('hidden', 'flex');
           fetchBookingsData();
         } else {
@@ -614,30 +812,142 @@
     }
 
     function renderAdminTable() {
+      const statsBar = document.getElementById('adminStatsBar');
+      if (statsBar) {
+        const total = allBookings.length;
+        const pending = allBookings.filter(b => b.status === 'รอดำเนินการ').length;
+        const confirmed = allBookings.filter(b => b.status === 'ยืนยันแล้ว').length;
+        const returned = allBookings.filter(b => b.status === 'คืนกล้องแล้ว').length;
+        const cancelled = allBookings.filter(b => b.status === 'ยกเลิก').length;
+
+        statsBar.innerHTML = `
+          <div class="bg-white p-2 rounded-xl border border-creamDark"><span class="text-latteDark block text-[10px]">คิวทั้งหมด</span><strong class="text-sm text-choco">${total}</strong></div>
+          <div class="bg-amber-50 p-2 rounded-xl border border-amber-200"><span class="text-amber-700 block text-[10px]">รอดำเนินการ</span><strong class="text-sm text-amber-800">${pending}</strong></div>
+          <div class="bg-emerald-50 p-2 rounded-xl border border-emerald-200"><span class="text-emerald-700 block text-[10px]">ยืนยันแล้ว</span><strong class="text-sm text-emerald-800">${confirmed}</strong></div>
+          <div class="bg-sky-50 p-2 rounded-xl border border-sky-200"><span class="text-sky-700 block text-[10px]">คืนกล้องแล้ว</span><strong class="text-sm text-sky-800">${returned}</strong></div>
+          <div class="bg-rose-50 p-2 rounded-xl border border-rose-200"><span class="text-rose-700 block text-[10px]">ยกเลิก</span><strong class="text-sm text-rose-800">${cancelled}</strong></div>
+        `;
+      }
+
+      const keyword = (document.getElementById('adminSearchInput')?.value || '').toLowerCase().trim();
+      const statusFilter = document.getElementById('adminStatusFilter')?.value || 'ALL';
+
+      const filtered = [...allBookings].reverse().filter(b => {
+        const matchStatus = (statusFilter === 'ALL') || (b.status === statusFilter);
+        const searchTarget = `${b.bookingId} ${b.customerName} ${b.pickupLocation} ${b.igAccount} ${b.phone} ${b.cameraModel}`.toLowerCase();
+        return matchStatus && searchTarget.includes(keyword);
+      });
+
       const tbody = document.getElementById('adminTableBody');
-      tbody.innerHTML = [...allBookings].reverse().map(b => `
-        <tr>
-          <td class="p-2 font-bold">${b.bookingId}</td>
-          <td class="p-2">${b.customerName}<div class="text-[10px] text-pinkDeep">${b.pickupLocation}</div></td>
-          <td class="p-2">${b.cameraModel}</td>
-          <td class="p-2">${formatThaiDate(b.rentDate)}</td>
-          <td class="p-2">${b.startTime}-${b.endTime}</td>
-          <td class="p-2">${b.igAccount}<br>${b.phone}</td>
-          <td class="p-2">
-            <select onchange="changeOrderStatus('${b.bookingId}', this.value)" class="p-1 rounded border text-xs">
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-latteDark">ไม่พบรายการจองที่ตรงกับเงื่อนไข</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(b => {
+        const statusColor = b.status === 'ยืนยันแล้ว' ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+          : b.status === 'คืนกล้องแล้ว' ? 'bg-sky-50 text-sky-700 border-sky-300'
+          : b.status === 'ยกเลิก' ? 'bg-rose-50 text-rose-700 border-rose-300'
+          : 'bg-amber-50 text-amber-700 border-amber-300';
+
+        return `
+        <tr class="hover:bg-cream/50 transition">
+          <td class="p-2.5 align-top">
+            <div class="font-bold text-choco">${b.bookingId}</div>
+            <div class="text-[10px] text-latteDark mt-0.5">${b.timestamp || '-'}</div>
+          </td>
+          <td class="p-2.5 align-top">
+            <div class="font-semibold text-choco">${b.customerName || '-'}</div>
+            <div class="text-[11px] text-pinkDeep mt-0.5">📍 ${b.pickupLocation || '-'}</div>
+          </td>
+          <td class="p-2.5 align-top font-medium text-choco">${b.cameraModel}</td>
+          <td class="p-2.5 align-top">
+            <div class="font-medium text-choco">${formatThaiDate(b.rentDate)}</div>
+            <div class="text-[11px] text-latteDark mt-0.5">${b.startTime} - ${b.endTime} น.</div>
+          </td>
+          <td class="p-2.5 align-top">
+            <div class="text-choco">${b.durationLabel}</div>
+            <div class="font-bold text-pinkDeep mt-0.5">${b.price} บาท</div>
+          </td>
+          <td class="p-2.5 align-top">
+            <div class="font-medium text-choco">${b.igAccount}</div>
+            <div class="text-[11px] text-latteDark mt-0.5">${b.phone}</div>
+          </td>
+          <td class="p-2.5 align-top">
+            <select onchange="changeOrderStatus('${b.bookingId}', this.value)" class="px-2 py-1 rounded-lg border text-xs font-medium ${statusColor}">
               <option value="รอดำเนินการ" ${b.status === 'รอดำเนินการ' ? 'selected' : ''}>รอดำเนินการ</option>
               <option value="ยืนยันแล้ว" ${b.status === 'ยืนยันแล้ว' ? 'selected' : ''}>ยืนยันแล้ว</option>
               <option value="คืนกล้องแล้ว" ${b.status === 'คืนกล้องแล้ว' ? 'selected' : ''}>คืนกล้องแล้ว</option>
               <option value="ยกเลิก" ${b.status === 'ยกเลิก' ? 'selected' : ''}>ยกเลิก</option>
             </select>
           </td>
+          <td class="p-2.5 align-top text-center">
+            <button onclick="openAdminEditModal('${b.bookingId}')" class="px-2.5 py-1 rounded-lg bg-creamDark hover:bg-softPink text-choco text-[11px] font-medium border border-latte/40 transition">
+              แก้ไขเวลา
+            </button>
+          </td>
         </tr>
-      `).join('');
+      `}).join('');
     }
 
     async function changeOrderStatus(bookingId, status) {
+      document.getElementById('loadingOverlay').classList.remove('hidden');
       await postApi({ action: 'updateStatus', bookingId, status });
-      fetchBookingsData();
+      await fetchBookingsData();
+    }
+
+    function openAdminEditModal(bookingId) {
+      const booking = allBookings.find(b => b.bookingId === bookingId);
+      if (!booking) return;
+      document.getElementById('editBookingIdTitle').textContent = booking.bookingId;
+      document.getElementById('editBookingIdInput').value = booking.bookingId;
+      document.getElementById('editRentDateInput').value = booking.rentDate;
+      document.getElementById('editStartTimeInput').value = booking.startTime;
+
+      const durMins = timeToMinutes(booking.endTime) - timeToMinutes(booking.startTime);
+      if (DURATION_PACKAGES[String(durMins)]) {
+        document.getElementById('editDurationInput').value = String(durMins);
+      }
+      document.getElementById('adminEditModal').classList.replace('hidden', 'flex');
+    }
+
+    function closeAdminEditModal() {
+      document.getElementById('adminEditModal').classList.replace('flex', 'hidden');
+    }
+
+    async function submitAdminEditSchedule(e) {
+      e.preventDefault();
+      const btn = document.getElementById('saveAdminEditBtn');
+      btn.disabled = true; btn.textContent = 'กำลังบันทึก...';
+
+      const bookingId = document.getElementById('editBookingIdInput').value;
+      const newDate = document.getElementById('editRentDateInput').value;
+      const newStartTime = document.getElementById('editStartTimeInput').value;
+      const durMins = parseInt(document.getElementById('editDurationInput').value, 10);
+      const newEndTime = minutesToTime(timeToMinutes(newStartTime) + durMins);
+      const pkg = DURATION_PACKAGES[String(durMins)];
+
+      try {
+        const res = await postApi({
+          action: 'editSchedule',
+          bookingId,
+          newDate,
+          newStartTime,
+          newEndTime,
+          newDurationLabel: pkg.label,
+          newPrice: pkg.price
+        });
+        if (res.success) {
+          closeAdminEditModal();
+          await fetchBookingsData();
+        } else {
+          alert(res.message);
+        }
+      } catch (err) {
+        alert('เกิดข้อผิดพลาดในการบันทึกข้อมูล');
+      } finally {
+        btn.disabled = false; btn.textContent = 'บันทึกการแก้ไข';
+      }
     }
   </script>
 </body>
