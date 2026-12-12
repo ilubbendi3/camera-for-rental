@@ -234,14 +234,14 @@
 
   </main>
 
-  <!-- Summary Modal (รูปแบบละเอียด แยกบรรทัดครบ + แคปส่งร้าน) -->
+  <!-- Summary Modal (ไม่มีวงเล็บแคปส่งร้าน) -->
   <div id="summaryModal" class="fixed inset-0 bg-choco/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pinkAccent">
       <div class="text-center mb-4">
         <div class="w-12 h-12 rounded-2xl bg-softPink flex items-center justify-center mx-auto mb-2">
           <i data-lucide="receipt-text" class="w-6 h-6 text-pinkDeep"></i>
         </div>
-        <h3 class="text-lg font-semibold text-choco">สรุปรายการสั่งจอง <span class="text-pinkDeep">(แคปส่งร้าน)</span></h3>
+        <h3 class="text-lg font-semibold text-choco">สรุปรายการสั่งจอง</h3>
         <p class="text-xs text-latteDark">กรุณาตรวจสอบข้อมูลให้ถูกต้องก่อนกดยืนยัน</p>
       </div>
 
@@ -296,7 +296,7 @@
     </div>
   </div>
 
-  <!-- Success Modal (แสดงเลขคิว + สรุปรายละเอียดทั้งหมดครบถ้วน + แคปส่งร้าน) -->
+  <!-- Success Modal (มีวงเล็บแคปส่งร้านเฉพาะหน้านี้) -->
   <div id="successModal" class="fixed inset-0 bg-choco/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-pinkAccent my-auto">
       <div class="text-center mb-3">
@@ -754,7 +754,6 @@
         closeSummaryModal();
 
         if (res.success) {
-          // เติมข้อมูลครบถ้วนลงหน้าต่างจองสำเร็จ (สำหรับแคปส่งร้าน)
           document.getElementById('successBookingId').textContent = res.bookingId;
           document.getElementById('sucCustomerName').textContent = pendingOrder.customerName;
           document.getElementById('sucPickupLocation').textContent = pendingOrder.pickupLocation;
