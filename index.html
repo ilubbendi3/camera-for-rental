@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera For Rental - เช็คตารางคิว & จองกล้องดิจิทัล</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Prompt', 'sans-serif'] },
+          colors: {
+            cream: '#FDF8F5', creamDark: '#F7EFEA', softPink: '#F8E8EE',
+            pinkAccent: '#F2BED1', pinkDeep: '#E08EAB', latte: '#C8A99E',
+            latteDark: '#7D5A50', choco: '#4A352F'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #FDF8F5; color: #4A352F; font-family: 'Prompt', sans-serif; }
+    .cafe-card { background: #FFFFFF; border: 1.5px solid #F3E5E0; box-shadow: 0 8px 24px -6px rgba(125, 90, 80, 0.08); border-radius: 1.5rem; }
+    .camera-card { transition: all 0.25s ease; cursor: pointer; }
+    .camera-selected { border: 2.5px solid #E08EAB !important; background-color: #FFF9FB !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Loading -->
+  <div id="loadingOverlay" class="fixed inset-0 bg-cream/85 backdrop-blur-sm z-50 flex flex-col items-center justify-center">
+    <div class="w-12 h-12 border-4 border-pinkAccent border-t-latteDark rounded-full animate-spin mb-3"></div>
+    <p class="text-latteDark font-medium text-sm">กำลังโหลดตารางคิวล่าสุด...</p>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-softPink shadow-xs">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-softPink flex items-center justify-center">
+          <i data-lucide="camera" class="w-5 h-5 text-pinkDeep"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-semibold text-choco leading-tight">Camera For Rental</h1>
+          <p class="text-[11px] text-latteDark">รับ-คืนใน ร.ร.ขุขันธ์เท่านั้น • 08:30 - 16:30 น.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="#bookingSection" class="px-3 py-1.5 rounded-full bg-softPink text-choco text-xs font-medium hover:bg-pinkAccent transition">จองคิวเลย</a>
+        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-full bg-creamDark text-latteDark text-xs font-medium border border-latte/30">Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 space-y-6">
+    
+    <!-- Banner & อัตราค่าบริการ (แบบข้อความเรียบ ไม่มีกรอบปุ่มกด) -->
+    <section class="rounded-3xl bg-gradient-to-r from-softPink via-creamDark to-softPink p-5 border border-pinkAccent/40 space-y-3">
+      <div class="text-center sm:text-left space-y-1">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-white text-pinkDeep text-xs font-medium">📍 รับ-คืนภายในโรงเรียนขุขันธ์เท่านั้น (ธันวาคม 2569)</span>
+        <h2 class="text-xl sm:text-2xl font-semibold text-choco">เช็คตารางคิวว่าง & จองกล้องรายชั่วโมง</h2>
+        <p class="text-xs text-latteDark">ตรวจสอบคิวว่างรายชั่วโมงได้ทันที เว้นเวลาเตรียมกล้อง 20 นาทีระหว่างคิวอัตโนมัติ</p>
+      </div>
+
+      <!-- แถบอัตราค่าบริการแบบเรียบ (ไม่เหมือนปุ่มกด) -->
+      <div class="pt-2 border-t border-pinkAccent/30 select-none pointer-events-none">
+        <p class="text-xs font-semibold text-pinkDeep mb-1.5 text-center sm:text-left">อัตราค่าบริการ (เท่ากันทั้ง 2 รุ่น):</p>
+        <div class="flex flex-wrap justify-center sm:justify-start items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-choco">
+          <span>30 นาที : <strong>25฿</strong></span>
+          <span class="text-latte">•</span>
+          <span>1 ชม. : <strong>45฿</strong></span>
+          <span class="text-latte">•</span>
+          <span>2 ชม. : <strong>69฿</strong></span>
+          <span class="text-latte">•</span>
+          <span>3 ชม. : <strong>89฿</strong></span>
+          <span class="text-latte">•</span>
+          <span>4 ชม. : <strong class="text-pinkDeep">109฿</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ส่วนที่ 1: ตารางคิว (อยู่ต่อจากอัตราค่าบริการทันที) -->
+    <section id="queueSection" class="cafe-card p-5">
+      <div class="flex items-center justify-between border-b border-creamDark pb-3 mb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-semibold text-choco flex items-center gap-1.5">
+            <i data-lucide="calendar-days" class="w-5 h-5 text-pinkDeep"></i>
+            ตารางคิว ประจำเดือนธันวาคม 2569
+          </h3>
+          <p class="text-xs text-latteDark">รุ่นกล้อง: <strong id="calendarCameraLabel" class="text-pinkDeep">Samsung ST66</strong></p>
+        </div>
+        <button onclick="fetchBookingsData()" class="px-3 py-1.5 rounded-xl bg-cream hover:bg-softPink text-latteDark text-xs flex items-center gap-1 border border-creamDark" title="อัปเดตคิวล่าสุด">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> รีเฟรช
+        </button>
+      </div>
+
+      <!-- ปุ่มสลับรุ่นกล้องสำหรับเช็คคิว -->
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <button type="button" id="tab-Samsung ST66" onclick="selectCamera('Samsung ST66')" class="py-2 px-3 rounded-xl text-xs font-semibold border transition bg-pinkDeep text-white border-pinkDeep">
+          Samsung ST66 (SQ)
+        </button>
+        <button type="button" id="tab-Canon IXUS60 / IXY70" onclick="selectCamera('Canon IXUS60 / IXY70')" class="py-2 px-3 rounded-xl text-xs font-semibold border transition bg-white text-choco border-latte/40">
+          Canon IXUS60 (CQ)
+        </button>
+      </div>
+
+      <!-- เลือกวันที่ -->
+      <div class="flex items-center justify-between gap-2 bg-creamDark p-1.5 rounded-2xl mb-3">
+        <button type="button" onclick="changeDay(-1)" class="p-2 bg-white rounded-xl text-choco"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+        <select id="scheduleDateSelect" onchange="onScheduleDateSelectChange()" class="flex-grow bg-white px-2 py-2 rounded-xl text-xs sm:text-sm font-semibold text-choco text-center focus:outline-none"></select>
+        <button type="button" onclick="changeDay(1)" class="p-2 bg-white rounded-xl text-choco"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+      </div>
+
+      <!-- ปฏิทินย่อ -->
+      <div class="bg-cream/60 p-2.5 rounded-2xl border border-creamDark mb-3">
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-medium text-latteDark mb-1">
+          <div class="text-rose-400">อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div class="text-pinkDeep">ส</div>
+        </div>
+        <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+      </div>
+
+      <!-- ตารางรายชั่วโมง -->
+      <div>
+        <div class="bg-softPink/60 px-3 py-2 rounded-xl mb-2 flex items-center justify-between">
+          <h4 id="selectedDateFullHeader" class="text-xs sm:text-sm font-semibold text-choco"></h4>
+          <div class="flex items-center gap-2 text-[10px]">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>ว่าง</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>จองแล้ว</span>
+          </div>
+        </div>
+        <div id="hourlyScheduleGrid" class="space-y-1.5"></div>
+      </div>
+    </section>
+
+    <!-- ส่วนที่ 2: เลือกกล้อง & ฟอร์มจองคิว -->
+    <section id="bookingSection" class="space-y-6">
+      <div class="cafe-card p-5">
+        <h3 class="text-base sm:text-lg font-semibold text-choco mb-3">1. เลือกรุ่นกล้องที่ต้องการเช่า</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div id="card-Samsung ST66" onclick="selectCamera('Samsung ST66')" class="camera-card cafe-card p-3.5 relative">
+            <div class="selected-badge hidden absolute top-2.5 right-2.5 bg-pinkDeep text-white text-[11px] px-2 py-0.5 rounded-full">✓ เลือกอยู่</div>
+            <div class="aspect-[4/3] rounded-xl bg-white border border-creamDark mb-2 flex items-center justify-center p-2">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWjWk75omARJmbZz9iMRWFJ7-TJC8b3p4xOCxeUKolQQ&s=10" alt="Samsung ST66" class="w-full h-full object-contain">
+            </div>
+            <h4 class="font-semibold text-sm text-choco">Samsung ST66</h4>
+            <p class="text-[11px] text-latteDark mt-0.5">โทนละมุน ผิวผ่อง เปิดแฟลชถ่ายคนสวยมาก</p>
+          </div>
+
+          <div id="card-Canon IXUS60 / IXY70" onclick="selectCamera('Canon IXUS60 / IXY70')" class="camera-card cafe-card p-3.5 relative">
+            <div class="selected-badge hidden absolute top-2.5 right-2.5 bg-pinkDeep text-white text-[11px] px-2 py-0.5 rounded-full">✓ เลือกอยู่</div>
+            <div class="aspect-[4/3] rounded-xl bg-white border border-creamDark mb-2 flex items-center justify-center p-2">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAb455gLR_Em_MrMePnt8i0K4uCy_KkUPhQoc-NZuhyQ&s=10" alt="Canon IXUS60" class="w-full h-full object-contain">
+            </div>
+            <h4 class="font-semibold text-sm text-choco">Canon IXUS60 / IXY70</h4>
+            <p class="text-[11px] text-latteDark mt-0.5">โทนวินเทจ Y2K คมชัด เปิดแฟลชหน้าฉ่ำ</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cafe-card p-5">
+        <h3 class="text-base sm:text-lg font-semibold text-choco mb-3">2. กรอกข้อมูลจองคิว</h3>
+        <form id="bookingForm" onsubmit="handleReviewOrder(event)" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-choco mb-1">รุ่นกล้อง</label>
+              <input type="text" id="selectedCameraInput" readonly class="w-full px-3.5 py-2 rounded-xl bg-creamDark text-choco font-medium text-sm" value="Samsung ST66">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-choco mb-1">วันที่เช่า (ธ.ค. 2569) *</label>
+              <input type="date" id="rentDateInput" required onchange="onFormDateChange()" class="w-full px-3.5 py-2 rounded-xl border border-latte/50 text-sm">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-choco mb-1">เวลาเริ่มรับกล้อง *</label>
+              <select id="startTimeInput" required onchange="checkAvailability()" class="w-full px-3.5 py-2 rounded-xl border border-latte/50 text-sm bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-choco mb-1">ระยะเวลาเช่า *</label>
+              <select id="durationInput" required onchange="checkAvailability()" class="w-full px-3.5 py-2 rounded-xl border border-latte/50 text-sm bg-white">
+                <option value="30">30 นาที — 25 บาท</option>
+                <option value="60" selected>1 ชั่วโมง — 45 บาท</option>
+                <option value="120">2 ชั่วโมง — 69 บาท</option>
+                <option value="180">3 ชั่วโมง — 89 บาท</option>
+                <option value="240">4 ชั่วโมง — 109 บาท</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="availabilityAlert" class="hidden p-3 rounded-xl text-xs flex items-start gap-2"></div>
+
+          <div>
+            <label class="block text-xs font-medium text-choco mb-1">ชื่อผู้จอง (ชื่อเล่น / ชั้นเรียน) *</label>
+            <input type="text" id="customerNameInput" required placeholder="เช่น น้องมายด์ ม.5/2" class="w-full px-3.5 py-2 rounded-xl border border-latte/50 text-sm">
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-choco mb-1">สถานที่รับกล้อง (ภายใน ร.ร.ขุขันธ์เท่านั้น) *</label>
+            <select id="pickupPresetSelect" onchange="onPickupPresetChange()" class="w-full px-3.5 py-2 rounded-xl border border-latte/50 text-sm bg-white mb-2">
+              <option value="">-- เลือกจุดนัดรับใน ร.ร.ขุขันธ์ --</option>
+              <option value="หน้าอาคาร 1 (ร.ร.ขุขันธ์)">หน้าอาคาร 1 (ร.ร.ขุขันธ์)</option>
+              <option value="หน้าอาคาร 2 (ร.ร.ขุขันธ์)">หน้าอาคาร 2 (ร.ร.ขุขันธ์)</option>
+              <option value="หน้าอาคาร 4 (ร.ร.ขุขันธ์)">หน้าอาคาร 4 (ร.ร.ขุขันธ์)</option>
+              <option value="โรงอาหารโรงเรียนขุขันธ์">โรงอาหารโรงเรียนขุขันธ์</option>
+              <option value="หน้าห้องสมุด (ร.ร.ขุขันธ์)">หน้าห้องสมุด (ร.ร.ขุขันธ์)</option>
+              <option value="other">อื่นๆ (พิมพ์ระบุในช่องด้านล่าง)</option>
+            </select>
+            <input type="text" id="pickupLocationInput" required placeholder="ระบุจุดนัดรับ เช่น โต๊ะม้าหินหน้าอาคาร 2" class="w-full px-3.5 py-2 rounded-xl border border-latte/50 text-sm">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-choco mb-1">Instagram *</label>
+              <input type="text" id="igInput" required placeholder="@username" class="w-full px-3.5 py-2 rounded-xl border border-latte/50 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-choco mb-1">เบอร์โทรศัพท์ *</label>
+              <input type="tel" id="phoneInput" required pattern="[0-9]{9,10}" placeholder="0812345678" class="w-full px-3.5 py-2 rounded-xl border border-latte/50 text-sm">
+            </div>
+          </div>
+
+          <button type="submit" id="submitOrderBtn" class="w-full py-3 rounded-2xl bg-latteDark hover:bg-choco text-white font-medium text-sm shadow transition disabled:opacity-40">
+            กดสั่ง / จองคิว
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Summary Modal (เพิ่มข้อความ แคปส่งร้าน) -->
+  <div id="summaryModal" class="fixed inset-0 bg-choco/50 z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-xl">
+      <div class="text-center mb-3">
+        <h3 class="text-lg font-semibold text-choco">สรุปรายการสั่งจอง <span class="text-pinkDeep">(แคปส่งร้าน)</span></h3>
+        <p class="text-[11px] text-latteDark">ตรวจสอบข้อมูลและกดยืนยันการสั่งด้านล่าง</p>
+      </div>
+      <div class="bg-cream rounded-2xl p-3.5 space-y-2 text-xs">
+        <div class="flex justify-between"><span class="text-latteDark">ชื่อผู้จอง:</span><strong id="sumCustomerName"></strong></div>
+        <div class="flex justify-between"><span class="text-latteDark">จุดนัดรับ:</span><strong id="sumPickupLocation"></strong></div>
+        <div class="flex justify-between"><span class="text-latteDark">รุ่นกล้อง:</span><strong id="sumCamera"></strong></div>
+        <div class="flex justify-between"><span class="text-latteDark">วันที่เช่า:</span><strong id="sumDate"></strong></div>
+        <div class="flex justify-between"><span class="text-latteDark">เวลา:</span><strong id="sumTimeRange"></strong></div>
+        <div class="flex justify-between"><span class="text-latteDark">IG / เบอร์โทร:</span><span id="sumContact"></span></div>
+        <hr>
+        <div class="flex justify-between text-sm"><span class="font-semibold">ยอดชำระรวม:</span><strong id="sumPrice" class="text-pinkDeep"></strong></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <button onclick="closeSummaryModal()" class="py-2.5 rounded-xl border border-latte text-xs font-medium">แก้ไข</button>
+        <button id="confirmFinalBtn" onclick="submitBookingToServer()" class="py-2.5 rounded-xl bg-pinkDeep text-white text-xs font-medium">ยืนยันการสั่ง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal (เพิ่มข้อความ แคปส่งร้าน) -->
+  <div id="successModal" class="fixed inset-0 bg-choco/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-xl border-2 border-pinkAccent">
+      <h3 class="text-lg font-semibold text-choco">จองคิวสำเร็จแล้ว! <span class="text-pinkDeep">(แคปส่งร้าน)</span></h3>
+      <p class="text-xs text-latteDark mt-1.5">เลขคิวของคุณคือ <strong id="successBookingId" class="text-pinkDeep text-lg"></strong></p>
+      <p class="text-xs text-choco font-medium mt-2.5 bg-softPink/70 p-3 rounded-xl">📸 กรุณาแคปหน้าจอนี้ส่งให้ทางร้านทาง IG เพื่อยืนยันคิวนัดรับกล้องนะคะ</p>
+      <button onclick="closeSuccessModal()" class="mt-4 w-full py-2.5 rounded-xl bg-latteDark text-white text-xs font-medium">ตกลง</button>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="fixed inset-0 bg-choco/60 z-50 hidden items-center justify-center p-4">
+    <div id="adminLoginBox" class="bg-white rounded-3xl max-w-sm w-full p-5">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-base font-semibold">เข้าสู่ระบบเจ้าของร้าน</h3>
+        <button onclick="closeAdminModal()"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <input type="text" id="adminUser" required autocomplete="off" placeholder="Username" class="w-full px-3 py-2 rounded-xl border text-sm">
+        <input type="password" id="adminPass" required autocomplete="new-password" placeholder="Password" class="w-full px-3 py-2 rounded-xl border text-sm">
+        <p id="adminLoginError" class="text-xs text-rose-500 hidden"></p>
+        <button type="submit" id="adminLoginBtn" class="w-full py-2.5 rounded-xl bg-latteDark text-white text-sm">เข้าสู่ระบบ</button>
+      </form>
+    </div>
+
+    <div id="adminDashboardBox" class="hidden bg-white rounded-3xl max-w-5xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="p-4 bg-softPink flex justify-between items-center">
+        <h3 class="text-base font-semibold">จัดการคิวทั้งหมด (Admin)</h3>
+        <button onclick="closeAdminModal()" class="p-1 bg-white rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-4 overflow-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-creamDark">
+              <th class="p-2">เลขคิว</th><th class="p-2">ผู้จอง / จุดนัดรับ</th><th class="p-2">กล้อง</th>
+              <th class="p-2">วันที่</th><th class="p-2">เวลา</th><th class="p-2">ติดต่อ</th><th class="p-2">สถานะ</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody" class="divide-y"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxuYrSknlM21XUWV3-k2tVdNU43cMXZ-rU_fNrnkZYIkKHiyhNr4A24Y4jhpR7DWc58wQ/exec';
+
+    const DURATION_PACKAGES = {
+      '30': { label: '30 นาที (30 mins)', price: 25 },
+      '60': { label: '1 ชั่วโมง (1 hr)', price: 45 },
+      '120': { label: '2 ชั่วโมง (2 hr)', price: 69 },
+      '180': { label: '3 ชั่วโมง (3 hr)', price: 89 },
+      '240': { label: '4 ชั่วโมง (4 hr)', price: 109 }
+    };
+    const BUFFER_MINS = 20, OPEN_MINS = 510, CLOSE_MINS = 990;
+    let allBookings = [], selectedCamera = 'Samsung ST66', selectedCalendarDateStr = '2026-12-01', pendingOrder = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      populateTimeSelectOptions();
+      populateDecemberDateSelect();
+
+      const todayStr = formatDateYMD(new Date());
+      const defaultDate = (todayStr >= '2026-12-01' && todayStr <= '2026-12-31') ? todayStr : '2026-12-01';
+      const dateInput = document.getElementById('rentDateInput');
+      dateInput.min = defaultDate; dateInput.max = '2026-12-31'; dateInput.value = defaultDate;
+      selectedCalendarDateStr = defaultDate;
+      document.getElementById('scheduleDateSelect').value = defaultDate;
+
+      selectCamera('Samsung ST66');
+      fetchBookingsData();
+    });
+
+    async function fetchBookingsData() {
+      document.getElementById('loadingOverlay').classList.remove('hidden');
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        allBookings = json.data || [];
+        renderCalendar();
+        renderHourlySchedule(selectedCalendarDateStr);
+        checkAvailability();
+        renderAdminTable();
+      } catch (e) {
+        alert('ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาลองรีเฟรชหน้าเว็บอีกครั้ง');
+      }
+      document.getElementById('loadingOverlay').classList.add('hidden');
+    }
+
+    async function postApi(payload) {
+      const url = new URL(API_URL);
+      url.searchParams.set('action', payload.action);
+
+      if (payload.action === 'createBooking') {
+        url.searchParams.set('data', JSON.stringify(payload.data));
+      } else if (payload.action === 'verifyAdmin') {
+        url.searchParams.set('username', payload.username);
+        url.searchParams.set('password', payload.password);
+      } else if (payload.action === 'updateStatus') {
+        url.searchParams.set('bookingId', payload.bookingId);
+        url.searchParams.set('status', payload.status);
+      }
+
+      const res = await fetch(url.toString());
+      return await res.json();
+    }
+
+    function populateDecemberDateSelect() {
+      const sel = document.getElementById('scheduleDateSelect');
+      const dayNames = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+      let html = '';
+      for (let d = 1; d <= 31; d++) {
+        const dateObj = new Date(2026, 11, d);
+        const ymd = `2026-12-${String(d).padStart(2, '0')}`;
+        html += `<option value="${ymd}">วัน${dayNames[dateObj.getDay()]}ที่ ${d} ธ.ค. 2569</option>`;
+      }
+      sel.innerHTML = html;
+    }
+
+    function changeDay(offset) {
+      const nextDay = parseInt(selectedCalendarDateStr.split('-')[2], 10) + offset;
+      if (nextDay >= 1 && nextDay <= 31) onSelectCalendarDay(`2026-12-${String(nextDay).padStart(2, '0')}`);
+    }
+
+    function onScheduleDateSelectChange() { onSelectCalendarDay(document.getElementById('scheduleDateSelect').value); }
+
+    function onPickupPresetChange() {
+      const preset = document.getElementById('pickupPresetSelect').value;
+      const locInput = document.getElementById('pickupLocationInput');
+      if (preset && preset !== 'other') locInput.value = preset;
+      else if (preset === 'other') { locInput.value = ''; locInput.focus(); }
+    }
+
+    function populateTimeSelectOptions() {
+      let html = '';
+      for (let mins = OPEN_MINS; mins < CLOSE_MINS; mins += 10) {
+        const t = minutesToTime(mins);
+        html += `<option value="${t}">${t} น.</option>`;
+      }
+      document.getElementById('startTimeInput').innerHTML = html;
+    }
+
+    function timeToMinutes(t) { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; }
+    function minutesToTime(m) { return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
+    function formatDateYMD(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function formatThaiDate(ymd) {
+      const [y, m, d] = ymd.split('-');
+      const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      return `${parseInt(d)} ${months[parseInt(m) - 1]} ${parseInt(y) + 543}`;
+    }
+    function formatFullThaiDate(ymd) {
+      const [y, m, d] = ymd.split('-').map(Number);
+      const dayNames = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+      return `วัน${dayNames[new Date(y, m - 1, d).getDay()]}ที่ ${d} ธันวาคม ${y + 543}`;
+    }
+
+    function selectCamera(modelName) {
+      selectedCamera = modelName;
+      document.getElementById('selectedCameraInput').value = modelName;
+      document.getElementById('calendarCameraLabel').textContent = modelName;
+
+      ['Samsung ST66', 'Canon IXUS60 / IXY70'].forEach(m => {
+        const card = document.getElementById(`card-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        const active = (m === modelName);
+        card.classList.toggle('camera-selected', active);
+        card.querySelector('.selected-badge').classList.toggle('hidden', !active);
+        tab.className = active
+          ? 'py-2 px-3 rounded-xl text-xs font-semibold border transition bg-pinkDeep text-white border-pinkDeep'
+          : 'py-2 px-3 rounded-xl text-xs font-semibold border transition bg-white text-choco border-latte/40';
+      });
+      renderCalendar();
+      renderHourlySchedule(selectedCalendarDateStr);
+      checkAvailability();
+    }
+
+    function onFormDateChange() {
+      const val = document.getElementById('rentDateInput').value;
+      if (!val.startsWith('2026-12-')) { alert('เปิดจองเฉพาะเดือนธันวาคม 2569 ค่ะ'); document.getElementById('rentDateInput').value = selectedCalendarDateStr; return; }
+      onSelectCalendarDay(val);
+    }
+
+    function checkAvailability() {
+      const rentDate = document.getElementById('rentDateInput').value;
+      const startTime = document.getElementById('startTimeInput').value;
+      const durationMins = parseInt(document.getElementById('durationInput').value, 10);
+      const alertBox = document.getElementById('availabilityAlert');
+      const submitBtn = document.getElementById('submitOrderBtn');
+      if (!rentDate || !startTime) return;
+
+      const startMins = timeToMinutes(startTime);
+      const endMins = startMins + durationMins;
+      const endTime = minutesToTime(endMins);
+      const pkg = DURATION_PACKAGES[String(durationMins)];
+
+      if (endMins > CLOSE_MINS) {
+        alertBox.className = 'p-3 rounded-xl text-xs bg-rose-50 border border-rose-200 text-rose-700';
+        alertBox.innerHTML = `<strong>เกินเวลาเปิดร้าน!</strong> เวลาคืน (${endTime} น.) เกิน 16:30 น.`;
+        alertBox.classList.remove('hidden'); submitBtn.disabled = true; return;
+      }
+
+      const dayBookings = allBookings.filter(b => b.cameraModel === selectedCamera && b.rentDate === rentDate && b.status !== 'ยกเลิก');
+      const conflict = dayBookings.find(b => (startMins < timeToMinutes(b.endTime) + BUFFER_MINS) && (endMins + BUFFER_MINS > timeToMinutes(b.startTime)));
+
+      if (conflict) {
+        alertBox.className = 'p-3 rounded-xl text-xs bg-rose-50 border border-rose-200 text-rose-700';
+        alertBox.innerHTML = `<strong>คิวไม่ว่าง!</strong> ชนกับคิว ${conflict.bookingId} (${conflict.startTime}-${conflict.endTime} น.) หรือติดเวลาเตรียมกล้อง 20 นาที`;
+        alertBox.classList.remove('hidden'); submitBtn.disabled = true;
+      } else {
+        alertBox.className = 'p-3 rounded-xl text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 flex justify-between items-center';
+        alertBox.innerHTML = `<span><strong>คิวว่างพร้อมจอง!</strong> (${startTime}-${endTime} น.)</span><strong>${pkg.price}฿</strong>`;
+        alertBox.classList.remove('hidden'); submitBtn.disabled = false;
+      }
+    }
+
+    function renderCalendar() {
+      const firstDay = new Date(2026, 11, 1).getDay();
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '<div></div>'.repeat(firstDay);
+
+      for (let day = 1; day <= 31; day++) {
+        const dateStr = `2026-12-${String(day).padStart(2, '0')}`;
+        const hasBookings = allBookings.some(b => b.cameraModel === selectedCamera && b.rentDate === dateStr && b.status !== 'ยกเลิก');
+        const isSelected = dateStr === selectedCalendarDateStr;
+        const style = isSelected ? 'bg-pinkDeep text-white font-bold' : (hasBookings ? 'bg-amber-50 border border-amber-300' : 'bg-white border border-creamDark');
+        grid.innerHTML += `<button type="button" onclick="onSelectCalendarDay('${dateStr}')" class="py-1.5 rounded-lg text-xs flex flex-col items-center ${style}"><span>${day}</span>${hasBookings ? `<span class="w-1 h-1 rounded-full ${isSelected ? 'bg-white' : 'bg-amber-500'} mt-0.5"></span>` : ''}</button>`;
+      }
+    }
+
+    function onSelectCalendarDay(dateStr) {
+      selectedCalendarDateStr = dateStr;
+      document.getElementById('scheduleDateSelect').value = dateStr;
+      document.getElementById('rentDateInput').value = dateStr;
+      renderCalendar(); renderHourlySchedule(dateStr); checkAvailability();
+    }
+
+    function renderHourlySchedule(dateStr) {
+      document.getElementById('selectedDateFullHeader').textContent = formatFullThaiDate(dateStr);
+      const container = document.getElementById('hourlyScheduleGrid');
+      const dayBookings = allBookings.filter(b => b.cameraModel === selectedCamera && b.rentDate === dateStr && b.status !== 'ยกเลิก');
+      let html = '';
+
+      for (let hour = 8; hour <= 17; hour++) {
+        const hStart = hour * 60, hEnd = (hour + 1) * 60;
+        const hLabel = `${String(hour).padStart(2, '0')}:00 น.`;
+        const matched = dayBookings.filter(b => timeToMinutes(b.startTime) < hEnd && timeToMinutes(b.endTime) > hStart);
+        const preps = dayBookings.filter(b => timeToMinutes(b.endTime) < hEnd && (timeToMinutes(b.endTime) + BUFFER_MINS) > hStart);
+
+        if (matched.length > 0) {
+          const info = matched.map(b => `<div><strong>[${b.bookingId}]</strong> คุณ${b.customerName || b.igAccount} (${b.startTime}-${b.endTime} น.)</div>`).join('');
+          html += `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs"><div class="font-bold w-14 shrink-0">${hLabel}</div><div class="flex-grow text-rose-900">${info}</div><span class="px-2 py-0.5 rounded bg-rose-200 text-rose-900 text-[10px]">จองแล้ว</span></div>`;
+        } else if (preps.length > 0) {
+          html += `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs"><div class="font-bold w-14 shrink-0">${hLabel}</div><div class="flex-grow text-amber-900">⏳ เวลาเตรียมกล้อง 20 นาที</div></div>`;
+        } else if (hour === 17) {
+          html += `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-creamDark text-xs opacity-60"><div class="font-bold w-14 shrink-0">${hLabel}</div><div class="flex-grow">ปิดให้บริการ</div></div>`;
+        } else {
+          const pick = hour === 8 ? '08:30' : `${String(hour).padStart(2, '0')}:00`;
+          html += `<div onclick="quickPickTime('${pick}')" class="cursor-pointer flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 border border-emerald-200 text-xs"><div class="font-bold w-14 shrink-0">${hLabel}</div><div class="flex-grow text-emerald-800">ว่าง</div><span class="text-emerald-700 underline text-[11px]">จองเลย</span></div>`;
+        }
+      }
+      container.innerHTML = html;
+    }
+
+    function quickPickTime(t) {
+      document.getElementById('startTimeInput').value = t;
+      checkAvailability();
+      document.getElementById('bookingSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleReviewOrder(e) {
+      e.preventDefault();
+      const rentDate = document.getElementById('rentDateInput').value;
+      const startTime = document.getElementById('startTimeInput').value;
+      const durationMins = parseInt(document.getElementById('durationInput').value, 10);
+      const endTime = minutesToTime(timeToMinutes(startTime) + durationMins);
+      const pkg = DURATION_PACKAGES[String(durationMins)];
+      let ig = document.getElementById('igInput').value.trim();
+      if (!ig.startsWith('@')) ig = '@' + ig;
+
+      pendingOrder = {
+        cameraModel: selectedCamera, rentDate, startTime, endTime,
+        durationLabel: pkg.label, price: pkg.price,
+        customerName: document.getElementById('customerNameInput').value.trim(),
+        pickupLocation: document.getElementById('pickupLocationInput').value.trim(),
+        igAccount: ig, phone: document.getElementById('phoneInput').value.trim()
+      };
+
+      document.getElementById('sumCustomerName').textContent = pendingOrder.customerName;
+      document.getElementById('sumPickupLocation').textContent = pendingOrder.pickupLocation;
+      document.getElementById('sumCamera').textContent = pendingOrder.cameraModel;
+      document.getElementById('sumDate').textContent = formatThaiDate(pendingOrder.rentDate);
+      document.getElementById('sumTimeRange').textContent = `${pendingOrder.startTime} - ${pendingOrder.endTime} น.`;
+      document.getElementById('sumContact').textContent = `${pendingOrder.igAccount} / ${pendingOrder.phone}`;
+      document.getElementById('sumPrice').textContent = `${pendingOrder.price} บาท`;
+      document.getElementById('summaryModal').classList.replace('hidden', 'flex');
+    }
+
+    function closeSummaryModal() { document.getElementById('summaryModal').classList.replace('flex', 'hidden'); }
+
+    async function submitBookingToServer() {
+      const btn = document.getElementById('confirmFinalBtn');
+      btn.disabled = true;
+      btn.textContent = 'กำลังบันทึก...';
+
+      try {
+        const res = await postApi({ action: 'createBooking', data: pendingOrder });
+        closeSummaryModal();
+
+        if (res.success) {
+          document.getElementById('bookingForm').reset();
+          document.getElementById('selectedCameraInput').value = selectedCamera;
+          document.getElementById('rentDateInput').value = pendingOrder.rentDate;
+          document.getElementById('successBookingId').textContent = res.bookingId;
+          document.getElementById('successModal').classList.replace('hidden', 'flex');
+          fetchBookingsData();
+        } else {
+          alert(res.message);
+        }
+      } catch (err) {
+        alert('เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ยืนยันการสั่ง';
+      }
+    }
+
+    function closeSuccessModal() { document.getElementById('successModal').classList.replace('flex', 'hidden'); }
+    function openAdminModal() { document.getElementById('adminModal').classList.replace('hidden', 'flex'); }
+    function closeAdminModal() { document.getElementById('adminModal').classList.replace('flex', 'hidden'); }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('adminLoginBtn');
+      btn.disabled = true; btn.textContent = 'กำลังตรวจสอบ...';
+      try {
+        const res = await postApi({
+          action: 'verifyAdmin',
+          username: document.getElementById('adminUser').value.trim(),
+          password: document.getElementById('adminPass').value.trim()
+        });
+        if (res.success) {
+          document.getElementById('adminLoginBox').classList.add('hidden');
+          document.getElementById('adminDashboardBox').classList.remove('hidden');
+          renderAdminTable();
+        } else {
+          const err = document.getElementById('adminLoginError');
+          err.textContent = res.message; err.classList.remove('hidden');
+        }
+      } catch (err) {
+        alert('เกิดข้อผิดพลาดในการเชื่อมต่อ');
+      } finally {
+        btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ';
+      }
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = [...allBookings].reverse().map(b => `
+        <tr>
+          <td class="p-2 font-bold">${b.bookingId}</td>
+          <td class="p-2">${b.customerName}<div class="text-[10px] text-pinkDeep">${b.pickupLocation}</div></td>
+          <td class="p-2">${b.cameraModel}</td>
+          <td class="p-2">${formatThaiDate(b.rentDate)}</td>
+          <td class="p-2">${b.startTime}-${b.endTime}</td>
+          <td class="p-2">${b.igAccount}<br>${b.phone}</td>
+          <td class="p-2">
+            <select onchange="changeOrderStatus('${b.bookingId}', this.value)" class="p-1 rounded border text-xs">
+              <option value="รอดำเนินการ" ${b.status === 'รอดำเนินการ' ? 'selected' : ''}>รอดำเนินการ</option>
+              <option value="ยืนยันแล้ว" ${b.status === 'ยืนยันแล้ว' ? 'selected' : ''}>ยืนยันแล้ว</option>
+              <option value="คืนกล้องแล้ว" ${b.status === 'คืนกล้องแล้ว' ? 'selected' : ''}>คืนกล้องแล้ว</option>
+              <option value="ยกเลิก" ${b.status === 'ยกเลิก' ? 'selected' : ''}>ยกเลิก</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function changeOrderStatus(bookingId, status) {
+      await postApi({ action: 'updateStatus', bookingId, status });
+      fetchBookingsData();
+    }
+  </script>
+</body>
+</html>
