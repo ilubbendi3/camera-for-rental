@@ -1,3 +1,5 @@
+เพิ่มหัวข้อ รายละเอียดการเช่า (ข้อ 01 – 05) ทั้งหมดลงในหน้าเว็บไซต์ให้เรียบร้อยแล้วครับ โดยจัดวางไว้ในส่วนของ ฟอร์มจองคิว (ก่อนปุ่มกดสั่ง / จองคิว) พร้อมช่องให้ลูกค้าติ๊กยืนยันว่า "ได้อ่านและยอมรับรายละเอียดการเช่าทั้งหมดแล้ว" ก่อนกดจองคิวได้ (และมีปุ่มกดดูรายละเอียดได้จากแถบด้านบนด้วย)
+คัดลอกโค้ดทั้งหมดด้านล่างไปวางทับในไฟล์ index.html บน GitHub แล้วกด Commit changes ได้เลยครับ
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -50,7 +52,8 @@
           <p class="text-[11px] text-latteDark">รับ-คืนใน ร.ร.ขุขันธ์เท่านั้น • 08:30 - 16:30 น.</p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <a href="#rulesSection" class="px-2.5 py-1.5 rounded-full bg-cream text-latteDark text-xs font-medium border border-creamDark hover:bg-softPink transition">กติกา</a>
         <a href="#bookingSection" class="px-3 py-1.5 rounded-full bg-softPink text-choco text-xs font-medium hover:bg-pinkAccent transition">จองคิวเลย</a>
         <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-full bg-creamDark text-latteDark text-xs font-medium border border-latte/30 hover:bg-latte/20 transition">Admin</button>
       </div>
@@ -137,7 +140,77 @@
       </div>
     </section>
 
-    <!-- ส่วนที่ 2: เลือกกล้อง & ฟอร์มจองคิว -->
+    <!-- ส่วนที่ 2: รายละเอียดการเช่า & กติกา -->
+    <section id="rulesSection" class="cafe-card p-5 space-y-4">
+      <div class="flex items-center gap-2 border-b border-creamDark pb-3">
+        <div class="w-8 h-8 rounded-xl bg-softPink flex items-center justify-center shrink-0">
+          <i data-lucide="scroll-text" class="w-4 h-4 text-pinkDeep"></i>
+        </div>
+        <div>
+          <h3 class="text-base sm:text-lg font-semibold text-choco">รายละเอียดการเช่า</h3>
+          <p class="text-[11px] text-latteDark">กรุณาอ่านข้อตกลงและกติกาให้ครบถ้วนก่อนทำการจองคิว</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+        <!-- 01 -->
+        <div class="bg-cream/80 border border-creamDark rounded-2xl p-3.5 space-y-1.5">
+          <h4 class="font-semibold text-pinkDeep text-sm">୨୧ 01 : กติกาการเช่า</h4>
+          <ol class="list-decimal list-inside space-y-1 text-choco">
+            <li>ผู้เช่าต้องแจ้งชื่อ เบอร์โทร และช่องทางติดต่อที่สามารถติดต่อได้จริง (IG, Facebook)</li>
+            <li>ผู้เช่าต้องรับผิดชอบกล้องตลอดระยะเวลาที่เช่า</li>
+            <li>ห้ามนำกล้องไปให้บุคคลอื่นเช่าต่อหรือส่งต่อโดยไม่ได้รับอนุญาต</li>
+            <li>ห้ามนำกล้องไปดัดแปลง แกะชิ้นส่วน หรือซ่อมแซมเอง</li>
+          </ol>
+        </div>
+
+        <!-- 02 -->
+        <div class="bg-cream/80 border border-creamDark rounded-2xl p-3.5 space-y-1.5">
+          <h4 class="font-semibold text-pinkDeep text-sm">୨୧ 02 : ระยะเวลาในการเช่าและการคืนกล้อง</h4>
+          <ol class="list-decimal list-inside space-y-1 text-choco">
+            <li>ต้องคืนกล้องตามเวลาที่ตกลงกับทางร้าน</li>
+            <li>หากคืนล่าช้าเกิน 10 นาที โดยไม่แจ้งล่วงหน้า ปรับ 10 นาที 20 บาท</li>
+            <li>หากมีเหตุจำเป็นที่ทำให้คืนไม่ทัน กรุณารีบแจ้งทางร้านทันที</li>
+            <li>ทางร้านจะตรวจสอบสภาพกล้องและอุปกรณ์หลังรับคืน</li>
+            <li>หากพบอุปกรณ์ขาดหายหรือเสียหาย จะแจ้งให้ผู้เช่าทราบก่อนดำเนินการเรียกเก็บค่าเสียหาย</li>
+          </ol>
+        </div>
+
+        <!-- 03 -->
+        <div class="bg-cream/80 border border-creamDark rounded-2xl p-3.5 space-y-1.5">
+          <h4 class="font-semibold text-pinkDeep text-sm">୨୧ 03 : ความเสียหายและอุปกรณ์สูญหาย</h4>
+          <ol class="list-decimal list-inside space-y-1 text-choco">
+            <li>หากกล้องเสียหาย เช่น ตก กระแทก โดนน้ำ หรืออื่น ๆ ผู้เช่าต้องรับผิดชอบค่าเสียหายทั้งหมด</li>
+            <li>กรณีกล้องสูญหายหรือเสียหายจนไม่สามารถใช้งานได้ ผู้เช่าต้องชดใช้ตามมูลค่ากล้องเต็มจำนวนที่ทางร้านจัดซื้อมา</li>
+            <li>อุปกรณ์ที่จะได้คือ เมม, แบตเตอรี่, กล้อง และกระเป๋าใส่กล้อง หากอุปกรณ์สูญหายหรือเสียหาย ต้องชดใช้ตามราคาจริงของอุปกรณ์นั้น</li>
+          </ol>
+        </div>
+
+        <!-- 04 -->
+        <div class="bg-cream/80 border border-creamDark rounded-2xl p-3.5 space-y-1.5">
+          <h4 class="font-semibold text-pinkDeep text-sm">୨୧ 04 : การยกเลิกและเปลี่ยนแปลงการจอง</h4>
+          <div class="space-y-1 text-choco">
+            <p>1. หากต้องการยกเลิกการจอง กรุณาแจ้งทางร้านให้เร็วที่สุด</p>
+            <p class="pl-3.5">• หากต้องการเปลี่ยนวันเช่า ขึ้นอยู่กับคิวว่างของกล้อง</p>
+            <p class="pl-3.5">• หากไม่มาตามเวลานัดหมายและไม่แจ้งล่วงหน้า ทางร้านขอสงวนสิทธิ์ในการยกเลิกคิว กรณีมีเหตุสุดวิสัย สามารถพูดคุยกับทางร้านได้ค่ะ</p>
+          </div>
+        </div>
+
+        <!-- 05 (เต็มความกว้าง 2 คอลัมน์บนจอใหญ่) -->
+        <div class="md:col-span-2 bg-softPink/40 border border-pinkAccent/50 rounded-2xl p-3.5 space-y-1.5">
+          <h4 class="font-semibold text-pinkDeep text-sm">୨୧ 05 : ข้อตกลงเพิ่มเติม</h4>
+          <ol class="list-decimal list-inside space-y-1 text-choco">
+            <li>ห้ามนำกล้องไปใช้ในทางที่ผิดกฎหมาย</li>
+            <li>หากมีข้อสงสัยเกี่ยวกับการใช้งาน สามารถสอบถามทางร้านได้ตลอดค่ะ</li>
+            <li>เมื่อทำการเช่า ถือว่าผู้เช่าได้อ่านและยอมรับกติกาของทางร้านแล้ว หากเกิดปัญหาใด ๆ ต้องรับผิดชอบตามข้อตกลงทุกประการ</li>
+            <li>การดึงรูป ทางร้านจะดึงรูปและส่งให้ทันทีเมื่อลูกค้านำกล้องมาคืน</li>
+            <li>ผู้เช่าต้องถ่ายภาพร่วมกับกล้องและอุปกรณ์ก่อนรับกล้องทุกครั้ง เพื่อใช้เป็นหลักฐานก่อนเริ่มการเช่า</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ส่วนที่ 3: เลือกกล้อง & ฟอร์มจองคิว -->
     <section id="bookingSection" class="space-y-6">
       <div class="cafe-card p-5">
         <h3 class="text-base sm:text-lg font-semibold text-choco mb-3">1. เลือกรุ่นกล้องที่ต้องการเช่า</h3>
@@ -225,6 +298,14 @@
             </div>
           </div>
 
+          <!-- ช่องติ๊กยอมรับกติกาการเช่า -->
+          <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-cream border border-creamDark cursor-pointer select-none">
+            <input type="checkbox" id="acceptRulesCheckbox" required class="mt-0.5 w-4 h-4 accent-[#E08EAB] rounded cursor-pointer">
+            <span class="text-xs text-choco leading-relaxed">
+              ข้าพเจ้าได้อ่านและยอมรับ <a href="#rulesSection" class="text-pinkDeep font-semibold underline">รายละเอียดการเช่าและกติกาทั้งหมด (ข้อ 01–05)</a> รวมถึงยินยอมถ่ายภาพร่วมกับกล้องและอุปกรณ์ก่อนรับกล้องทุกครั้ง
+            </span>
+          </label>
+
           <button type="submit" id="submitOrderBtn" class="w-full py-3 rounded-2xl bg-latteDark hover:bg-choco text-white font-medium text-sm shadow transition disabled:opacity-40">
             กดสั่ง / จองคิว
           </button>
@@ -234,7 +315,7 @@
 
   </main>
 
-  <!-- Summary Modal (ไม่มีข้อความให้แคปส่งร้าน) -->
+  <!-- Summary Modal -->
   <div id="summaryModal" class="fixed inset-0 bg-choco/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pinkAccent">
       <div class="text-center mb-4">
@@ -946,3 +1027,5 @@
   </script>
 </body>
 </html>
+
+
