@@ -59,7 +59,7 @@
 
   <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 space-y-6">
     
-    <!-- Banner & อัตราค่าบริการ (แบบข้อความเรียบ ไม่มีกรอบปุ่มกด) -->
+    <!-- Banner & อัตราค่าบริการ -->
     <section class="rounded-3xl bg-gradient-to-r from-softPink via-creamDark to-softPink p-5 border border-pinkAccent/40 space-y-3">
       <div class="text-center sm:text-left space-y-1">
         <span class="inline-block px-3 py-0.5 rounded-full bg-white text-pinkDeep text-xs font-medium">📍 รับ-คืนภายในโรงเรียนขุขันธ์เท่านั้น (ธันวาคม 2569)</span>
@@ -67,7 +67,7 @@
         <p class="text-xs text-latteDark">ตรวจสอบคิวว่างรายชั่วโมงได้ทันที เว้นเวลาเตรียมกล้อง 20 นาทีระหว่างคิวอัตโนมัติ</p>
       </div>
 
-      <!-- แถบอัตราค่าบริการแบบเรียบ (ไม่เหมือนปุ่มกด) -->
+      <!-- แถบอัตราค่าบริการแบบเรียบ -->
       <div class="pt-2 border-t border-pinkAccent/30 select-none pointer-events-none">
         <p class="text-xs font-semibold text-pinkDeep mb-1.5 text-center sm:text-left">อัตราค่าบริการ (เท่ากันทั้ง 2 รุ่น):</p>
         <div class="flex flex-wrap justify-center sm:justify-start items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-choco">
@@ -84,7 +84,7 @@
       </div>
     </section>
 
-    <!-- ส่วนที่ 1: ตารางคิว (อยู่ต่อจากอัตราค่าบริการทันที) -->
+    <!-- ส่วนที่ 1: ตารางคิว -->
     <section id="queueSection" class="cafe-card p-5">
       <div class="flex items-center justify-between border-b border-creamDark pb-3 mb-3">
         <div>
@@ -234,7 +234,7 @@
 
   </main>
 
-  <!-- Summary Modal (ไม่มีวงเล็บแคปส่งร้าน) -->
+  <!-- Summary Modal (ไม่มีข้อความให้แคปส่งร้าน) -->
   <div id="summaryModal" class="fixed inset-0 bg-choco/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pinkAccent">
       <div class="text-center mb-4">
@@ -310,7 +310,6 @@
         </div>
       </div>
 
-      <!-- กล่องสรุปรายการในหน้าสำเร็จ สำหรับแคปส่งร้าน -->
       <div class="bg-cream rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm border border-creamDark">
         <div class="flex justify-between gap-2">
           <span class="text-latteDark shrink-0">ชื่อผู้จอง:</span>
@@ -361,9 +360,8 @@
     </div>
   </div>
 
-  <!-- Admin Modal (ระบบจัดการคิวเต็มรูปแบบ) -->
+  <!-- Admin Modal -->
   <div id="adminModal" class="fixed inset-0 bg-choco/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <!-- Login Box -->
     <div id="adminLoginBox" class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
       <div class="flex justify-between items-center mb-4">
         <h3 class="text-lg font-semibold text-choco">เข้าสู่ระบบเจ้าของร้าน</h3>
@@ -383,7 +381,6 @@
       </form>
     </div>
 
-    <!-- Admin Dashboard Box -->
     <div id="adminDashboardBox" class="hidden bg-white rounded-3xl max-w-6xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="p-4 sm:p-5 bg-softPink border-b border-pinkAccent/50 flex flex-wrap justify-between items-center gap-3">
         <div>
@@ -403,7 +400,6 @@
         </div>
       </div>
 
-      <!-- แถบสถิติสรุปยอดคิว & ตัวกรองค้นหา -->
       <div class="p-4 bg-cream/70 border-b border-creamDark space-y-3">
         <div id="adminStatsBar" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs"></div>
 
@@ -421,7 +417,6 @@
         </div>
       </div>
 
-      <!-- ตารางข้อมูลคิว -->
       <div class="p-4 overflow-auto flex-grow">
         <table class="w-full text-left text-xs border-collapse min-w-[850px]">
           <thead>
@@ -485,9 +480,9 @@
     const DURATION_PACKAGES = {
       '30': { label: '30 นาที (30 mins)', price: 25 },
       '60': { label: '1 ชั่วโมง (1 hr)', price: 45 },
-      '120': { label: '2 ชั่วโมง (2 hr)', price: 69 },
-      '180': { label: '3 ชั่วโมง (3 hr)', price: 89 },
-      '240': { label: '4 ชั่วโมง (4 hr)', price: 109 }
+      '120': { label: '2 ชั่วโมง (2 hrs)', price: 69 },
+      '180': { label: '3 ชั่วโมง (3 hrs)', price: 89 },
+      '240': { label: '4 ชั่วโมง (4 hrs)', price: 109 }
     };
     const BUFFER_MINS = 20, OPEN_MINS = 510, CLOSE_MINS = 990;
     let allBookings = [], selectedCamera = 'Samsung ST66', selectedCalendarDateStr = '2026-12-01', pendingOrder = null;
