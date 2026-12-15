@@ -63,9 +63,9 @@
     <!-- Banner & อัตราค่าบริการ -->
     <section class="rounded-3xl bg-gradient-to-r from-softPink via-creamDark to-softPink p-5 border border-pinkAccent/40 space-y-3">
       <div class="text-center sm:text-left space-y-1">
-        <span class="inline-block px-3 py-0.5 rounded-full bg-white text-pinkDeep text-xs font-medium">📍 รับ-คืนภายในโรงเรียนขุขันธ์เท่านั้น (เปิดจอง 20 – 25 ธ.ค. 2569)</span>
-        <h2 class="text-xl sm:text-2xl font-semibold text-choco">เช็คตารางคิวว่าง & จองกล้องรายชั่วโมง</h2>
-        <p class="text-xs text-latteDark">เปิดรับจองเฉพาะวันที่ 20 – 25 ธันวาคม 2569 • เว้นเวลาเตรียมกล้อง 20 นาทีระหว่างคิวอัตโนมัติ</p>
+        <span class="inline-block px-3 py-0.5 rounded-full bg-white text-pinkDeep text-xs font-medium">📍 รับ-คืนภายในโรงเรียนขุขันธ์เท่านั้น (เปิดจอง 17–18 และ 20–25 ธ.ค. 2569)</span>
+        <h2 class="text-xl sm:text-2xl font-semibold text-choco">เช็คตารางคิวว่าง & จองกล้องรายชั่วโมง / รายวัน</h2>
+        <p class="text-xs text-latteDark">เปิดรับจองเฉพาะวันที่ 17–18 และ 20–25 ธ.ค. 2569 • เว้นเวลาเตรียมกล้อง 20 นาทีระหว่างคิวอัตโนมัติ</p>
       </div>
 
       <!-- แถบอัตราค่าบริการแบบเรียบ -->
@@ -80,7 +80,9 @@
           <span class="text-latte">•</span>
           <span>3 ชม. : <strong>89฿</strong></span>
           <span class="text-latte">•</span>
-          <span>4 ชม. : <strong class="text-pinkDeep">109฿</strong></span>
+          <span>4 ชม. : <strong>109฿</strong></span>
+          <span class="text-latte">•</span>
+          <span>1 วัน (24 ชม.) : <strong class="text-pinkDeep">169฿</strong></span>
           <span class="text-latte">•</span>
           <span>แผ่นรีเฟลกซ์ 60cm. : <strong class="text-pinkDeep">+10฿</strong></span>
         </div>
@@ -93,7 +95,7 @@
         <div>
           <h3 class="text-base sm:text-lg font-semibold text-choco flex items-center gap-1.5">
             <i data-lucide="calendar-days" class="w-5 h-5 text-pinkDeep"></i>
-            ตารางคิว (20 – 25 ธันวาคม 2569)
+            ตารางคิว (17–18 และ 20–25 ธ.ค. 2569)
           </h3>
           <p class="text-xs text-latteDark">รุ่นกล้อง: <strong id="calendarCameraLabel" class="text-pinkDeep">Samsung ST66</strong></p>
         </div>
@@ -112,7 +114,7 @@
         </button>
       </div>
 
-      <!-- เลือกวันที่ (เฉพาะ 20-25 ธ.ค.) -->
+      <!-- เลือกวันที่ (เฉพาะ 17-18 และ 20-25 ธ.ค.) -->
       <div class="flex items-center justify-between gap-2 bg-creamDark p-1.5 rounded-2xl mb-3">
         <button type="button" onclick="changeDay(-1)" class="p-2 bg-white rounded-xl text-choco"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
         <select id="scheduleDateSelect" onchange="onScheduleDateSelectChange()" class="flex-grow bg-white px-2 py-2 rounded-xl text-xs sm:text-sm font-semibold text-choco text-center focus:outline-none"></select>
@@ -125,7 +127,7 @@
           <div class="text-rose-400">อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div class="text-pinkDeep">ส</div>
         </div>
         <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
-        <p class="text-[10px] text-latteDark text-center mt-1.5">* เปิดให้เลือกจองเฉพาะวันที่ 20 – 25 ธ.ค. 2569 เท่านั้น</p>
+        <p class="text-[10px] text-latteDark text-center mt-1.5">* เปิดให้เลือกจองเฉพาะวันที่ 17–18 และ 20–25 ธ.ค. 2569 เท่านั้น</p>
       </div>
 
       <!-- ตารางรายชั่วโมง -->
@@ -246,8 +248,8 @@
               <input type="text" id="selectedCameraInput" readonly class="w-full px-3.5 py-2 rounded-xl bg-creamDark text-choco font-medium text-sm" value="Samsung ST66">
             </div>
             <div>
-              <label class="block text-xs font-medium text-choco mb-1">วันที่เช่า (20 – 25 ธ.ค. 2569) *</label>
-              <input type="date" id="rentDateInput" min="2026-12-20" max="2026-12-25" value="2026-12-20" required onchange="onFormDateChange()" class="w-full px-3.5 py-2 rounded-xl border border-latte/50 text-sm">
+              <label class="block text-xs font-medium text-choco mb-1">วันที่เช่า (17–18 และ 20–25 ธ.ค. 2569) *</label>
+              <input type="date" id="rentDateInput" min="2026-12-17" max="2026-12-25" value="2026-12-17" required onchange="onFormDateChange()" class="w-full px-3.5 py-2 rounded-xl border border-latte/50 text-sm">
             </div>
           </div>
 
@@ -264,8 +266,16 @@
                 <option value="120">2 ชั่วโมง — 69 บาท</option>
                 <option value="180">3 ชั่วโมง — 89 บาท</option>
                 <option value="240">4 ชั่วโมง — 109 บาท</option>
+                <option value="1440">1 วัน (24 ชม.) — 169 บาท</option>
               </select>
             </div>
+          </div>
+
+          <!-- แจ้งเตือนพิเศษเมื่อเลือกรายวัน 24 ชม. -->
+          <div id="dailyNoticeBox" class="hidden p-3 rounded-xl bg-rose-50/80 border border-rose-200 text-xs text-rose-800 space-y-1">
+            <div class="font-semibold">📌 เงื่อนไขการเช่ารายวัน (1 วัน = 24 ชั่วโมง):</div>
+            <div>• รับเวลาไหน คืนเวลาเดิมในวันถัดไป (เช่น รับ 10:00 น. คืน 10:00 น. ของอีกวัน)</div>
+            <div class="font-semibold text-red-600">• ผู้เช่ารายวันต้องเตรียมรูปถ่ายคู่บัตรประชาชนในวันรับกล้องด้วยนะคะ</div>
           </div>
 
           <!-- ตัวเลือกอุปกรณ์เสริม: แผ่นรีเฟลกซ์ 60cm -->
@@ -326,7 +336,7 @@
           <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-cream border border-creamDark cursor-pointer select-none">
             <input type="checkbox" id="acceptRulesCheckbox" required class="mt-0.5 w-4 h-4 accent-[#E08EAB] rounded cursor-pointer">
             <span class="text-xs text-choco leading-relaxed">
-              ข้าพเจ้าได้อ่านและยอมรับ <a href="#rulesSection" class="text-pinkDeep font-semibold underline">รายละเอียดการเช่าและกติกาทั้งหมด (ข้อ 01–05)</a> รวมถึงยินยอมถ่ายภาพร่วมกับกล้องและอุปกรณ์ก่อนรับกล้องทุกครั้ง
+              ข้าพเจ้าได้อ่านและยอมรับ <a href="#rulesSection" class="text-pinkDeep font-semibold underline">รายละเอียดการเช่าและกติกาทั้งหมด (ข้อ 01–05)</a> รวมถึงยินยอมถ่ายภาพร่วมกับกล้องและอุปกรณ์ก่อนรับกล้องทุกครั้ง <span class="text-red-600 font-medium">(รายวันต้องมีรูปถ่ายคู่บัตรประชาชนด้วย)</span>
             </span>
           </label>
 
@@ -405,7 +415,7 @@
     </div>
   </div>
 
-  <!-- Success Modal (มีวงเล็บแคปส่งร้านเฉพาะหน้านี้) -->
+  <!-- Success Modal -->
   <div id="successModal" class="fixed inset-0 bg-choco/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-pinkAccent my-auto">
       <div class="text-center mb-3">
@@ -560,8 +570,8 @@
       <form onsubmit="submitAdminEditSchedule(event)" class="space-y-3 text-xs">
         <input type="hidden" id="editBookingIdInput">
         <div>
-          <label class="block font-medium text-choco mb-1">วันที่เช่าใหม่ (20 – 25 ธ.ค. 2569)</label>
-          <input type="date" id="editRentDateInput" min="2026-12-20" max="2026-12-25" required class="w-full px-3 py-2 rounded-xl border border-latte/50">
+          <label class="block font-medium text-choco mb-1">วันที่เช่าใหม่ (17–18 และ 20–25 ธ.ค. 2569)</label>
+          <input type="date" id="editRentDateInput" min="2026-12-17" max="2026-12-25" required class="w-full px-3 py-2 rounded-xl border border-latte/50">
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
@@ -576,6 +586,7 @@
               <option value="120">2 ชั่วโมง — 69฿</option>
               <option value="180">3 ชั่วโมง — 89฿</option>
               <option value="240">4 ชั่วโมง — 109฿</option>
+              <option value="1440">1 วัน (24 ชม.) — 169฿</option>
             </select>
           </div>
         </div>
@@ -590,21 +601,47 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxuYrSknlM21XUWV3-k2tVdNU43cMXZ-rU_fNrnkZYIkKHiyhNr4A24Y4jhpR7DWc58wQ/exec';
 
-    const MIN_BOOKING_DAY = 20;
-    const MAX_BOOKING_DAY = 25;
-    const MIN_DATE_STR = '2026-12-20';
-    const MAX_DATE_STR = '2026-12-25';
+    const ALLOWED_BOOKING_DAYS = [17, 18, 20, 21, 22, 23, 24, 25];
+    const ALLOWED_DATES = ALLOWED_BOOKING_DAYS.map(d => `2026-12-${String(d).padStart(2, '0')}`);
+    const DEFAULT_DATE_STR = '2026-12-17';
     const REFLECTOR_PRICE = 10;
 
     const DURATION_PACKAGES = {
-      '30': { label: '30 นาที (30 mins)', price: 25 },
-      '60': { label: '1 ชั่วโมง (1 hr)', price: 45 },
-      '120': { label: '2 ชั่วโมง (2 hrs)', price: 69 },
-      '180': { label: '3 ชั่วโมง (3 hrs)', price: 89 },
-      '240': { label: '4 ชั่วโมง (4 hrs)', price: 109 }
+      '30': { label: '30 นาที (30 mins)', price: 25, isDaily: false },
+      '60': { label: '1 ชั่วโมง (1 hr)', price: 45, isDaily: false },
+      '120': { label: '2 ชั่วโมง (2 hrs)', price: 69, isDaily: false },
+      '180': { label: '3 ชั่วโมง (3 hrs)', price: 89, isDaily: false },
+      '240': { label: '4 ชั่วโมง (4 hrs)', price: 109, isDaily: false },
+      '1440': { label: '1 วัน (24 ชม.)', price: 169, isDaily: true }
     };
     const BUFFER_MINS = 20, OPEN_MINS = 510, CLOSE_MINS = 990;
-    let allBookings = [], selectedCamera = 'Samsung ST66', selectedCalendarDateStr = MIN_DATE_STR, pendingOrder = null;
+    let allBookings = [], selectedCamera = 'Samsung ST66', selectedCalendarDateStr = DEFAULT_DATE_STR, pendingOrder = null;
+
+    function isAllowedDateStr(dateStr) {
+      return ALLOWED_DATES.includes(dateStr);
+    }
+
+    function addDaysToYMD(ymd, daysToAdd) {
+      const [y, m, d] = ymd.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + daysToAdd);
+      return formatDateYMD(dt);
+    }
+
+    function dateStrToAbsMins(ymd, timeStr) {
+      const [y, m, d] = ymd.split('-').map(Number);
+      const [hh, mm] = String(timeStr).split(':').map(Number);
+      return Math.floor(Date.UTC(y, m - 1, d, hh, mm) / 60000);
+    }
+
+    function getBookingRangeAbs(booking) {
+      const isDaily = String(booking.durationLabel || '').includes('1 วัน') || String(booking.durationLabel || '').includes('24 ชม');
+      const startAbs = dateStrToAbsMins(booking.rentDate, booking.startTime);
+      let endAbs = dateStrToAbsMins(booking.rentDate, booking.endTime);
+      if (isDaily || endAbs <= startAbs) {
+        endAbs = dateStrToAbsMins(addDaysToYMD(booking.rentDate, 1), booking.endTime);
+      }
+      return { startAbs, endAbs, isDaily };
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
@@ -612,10 +649,10 @@
       populateDecemberDateSelect();
 
       const todayStr = formatDateYMD(new Date());
-      const defaultDate = (todayStr >= MIN_DATE_STR && todayStr <= MAX_DATE_STR) ? todayStr : MIN_DATE_STR;
+      const defaultDate = isAllowedDateStr(todayStr) ? todayStr : DEFAULT_DATE_STR;
       const dateInput = document.getElementById('rentDateInput');
-      dateInput.min = MIN_DATE_STR;
-      dateInput.max = MAX_DATE_STR;
+      dateInput.min = '2026-12-17';
+      dateInput.max = '2026-12-25';
       dateInput.value = defaultDate;
 
       selectedCalendarDateStr = defaultDate;
@@ -689,18 +726,19 @@
       const sel = document.getElementById('scheduleDateSelect');
       const dayNames = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
       let html = '';
-      for (let d = MIN_BOOKING_DAY; d <= MAX_BOOKING_DAY; d++) {
+      ALLOWED_BOOKING_DAYS.forEach(d => {
         const dateObj = new Date(2026, 11, d);
         const ymd = `2026-12-${String(d).padStart(2, '0')}`;
         html += `<option value="${ymd}">วัน${dayNames[dateObj.getDay()]}ที่ ${d} ธ.ค. 2569</option>`;
-      }
+      });
       sel.innerHTML = html;
     }
 
     function changeDay(offset) {
-      const nextDay = parseInt(selectedCalendarDateStr.split('-')[2], 10) + offset;
-      if (nextDay >= MIN_BOOKING_DAY && nextDay <= MAX_BOOKING_DAY) {
-        onSelectCalendarDay(`2026-12-${String(nextDay).padStart(2, '0')}`);
+      const currentIdx = ALLOWED_DATES.indexOf(selectedCalendarDateStr);
+      const nextIdx = currentIdx + offset;
+      if (nextIdx >= 0 && nextIdx < ALLOWED_DATES.length) {
+        onSelectCalendarDay(ALLOWED_DATES[nextIdx]);
       }
     }
 
@@ -759,8 +797,8 @@
 
     function onFormDateChange() {
       const val = document.getElementById('rentDateInput').value;
-      if (val < MIN_DATE_STR || val > MAX_DATE_STR) {
-        alert('เปิดให้จองเฉพาะวันที่ 20 – 25 ธันวาคม 2569 เท่านั้นค่ะ');
+      if (!isAllowedDateStr(val)) {
+        alert('เปิดให้จองเฉพาะวันที่ 17–18 และ 20–25 ธันวาคม 2569 เท่านั้นค่ะ');
         document.getElementById('rentDateInput').value = selectedCalendarDateStr;
         return;
       }
@@ -773,38 +811,73 @@
       const durationMins = parseInt(document.getElementById('durationInput').value, 10);
       const hasReflector = document.getElementById('reflectorCheckbox')?.checked || false;
       const alertBox = document.getElementById('availabilityAlert');
+      const dailyNotice = document.getElementById('dailyNoticeBox');
       const submitBtn = document.getElementById('submitOrderBtn');
       if (!rentDate || !startTime) return;
 
-      if (rentDate < MIN_DATE_STR || rentDate > MAX_DATE_STR) {
+      const isDaily = (durationMins === 1440);
+      if (dailyNotice) {
+        dailyNotice.classList.toggle('hidden', !isDaily);
+      }
+
+      if (!isAllowedDateStr(rentDate)) {
         alertBox.className = 'p-3 rounded-xl text-xs bg-rose-50 border border-rose-200 text-rose-700';
-        alertBox.innerHTML = `<strong>ไม่อยู่ในช่วงวันเปิดจอง!</strong> เปิดจองเฉพาะวันที่ 20 – 25 ธันวาคม 2569 เท่านั้น`;
+        alertBox.innerHTML = `<strong>ไม่อยู่ในช่วงวันเปิดจอง!</strong> เปิดจองเฉพาะวันที่ 17–18 และ 20–25 ธันวาคม 2569 เท่านั้น`;
         alertBox.classList.remove('hidden'); submitBtn.disabled = true; return;
       }
 
       const startMins = timeToMinutes(startTime);
-      const endMins = startMins + durationMins;
-      const endTime = minutesToTime(endMins);
       const pkg = DURATION_PACKAGES[String(durationMins)];
       const totalPrice = pkg.price + (hasReflector ? REFLECTOR_PRICE : 0);
 
-      if (endMins > CLOSE_MINS) {
-        alertBox.className = 'p-3 rounded-xl text-xs bg-rose-50 border border-rose-200 text-rose-700';
-        alertBox.innerHTML = `<strong>เกินเวลาเปิดร้าน!</strong> เวลาคืน (${endTime} น.) เกิน 16:30 น.`;
-        alertBox.classList.remove('hidden'); submitBtn.disabled = true; return;
+      let endDate = rentDate;
+      let endTime = '';
+      let reqStartAbs = dateStrToAbsMins(rentDate, startTime);
+      let reqEndAbs = 0;
+
+      if (isDaily) {
+        endDate = addDaysToYMD(rentDate, 1);
+        endTime = startTime;
+        reqEndAbs = dateStrToAbsMins(endDate, endTime);
+
+        if (!isAllowedDateStr(endDate)) {
+          alertBox.className = 'p-3 rounded-xl text-xs bg-rose-50 border border-rose-200 text-rose-700';
+          alertBox.innerHTML = `<strong>ไม่สามารถจองรายวันข้ามไปวันที่ ${formatThaiDate(endDate)} ได้!</strong> เนื่องจากวันถัดไปปิดรับจอง กรุณาเลือกแพ็กเกจรายชั่วโมงแทนนะคะ`;
+          alertBox.classList.remove('hidden'); submitBtn.disabled = true; return;
+        }
+      } else {
+        const endMins = startMins + durationMins;
+        endTime = minutesToTime(endMins);
+        reqEndAbs = dateStrToAbsMins(rentDate, endTime);
+
+        if (endMins > CLOSE_MINS) {
+          alertBox.className = 'p-3 rounded-xl text-xs bg-rose-50 border border-rose-200 text-rose-700';
+          alertBox.innerHTML = `<strong>เกินเวลาเปิดร้าน!</strong> เวลาคืน (${endTime} น.) เกิน 16:30 น.`;
+          alertBox.classList.remove('hidden'); submitBtn.disabled = true; return;
+        }
       }
 
-      const dayBookings = allBookings.filter(b => b.cameraModel === selectedCamera && b.rentDate === rentDate && b.status !== 'ยกเลิก');
-      const conflict = dayBookings.find(b => (startMins < timeToMinutes(b.endTime) + BUFFER_MINS) && (endMins + BUFFER_MINS > timeToMinutes(b.startTime)));
+      const camBookings = allBookings.filter(b => b.cameraModel === selectedCamera && b.status !== 'ยกเลิก');
+      const conflict = camBookings.find(b => {
+        const range = getBookingRangeAbs(b);
+        return (reqStartAbs < range.endAbs + BUFFER_MINS) && (reqEndAbs + BUFFER_MINS > range.startAbs);
+      });
 
       if (conflict) {
+        const cRange = getBookingRangeAbs(conflict);
+        const cInfo = cRange.isDaily
+          ? `รายวัน ${formatThaiDate(conflict.rentDate)} ${conflict.startTime} น. - ${formatThaiDate(addDaysToYMD(conflict.rentDate, 1))} ${conflict.endTime} น.`
+          : `${conflict.startTime}-${conflict.endTime} น.`;
         alertBox.className = 'p-3 rounded-xl text-xs bg-rose-50 border border-rose-200 text-rose-700';
-        alertBox.innerHTML = `<strong>คิวไม่ว่าง!</strong> ชนกับคิว ${conflict.bookingId} (${conflict.startTime}-${conflict.endTime} น.) หรือติดเวลาเตรียมกล้อง 20 นาที`;
+        alertBox.innerHTML = `<strong>คิวไม่ว่าง!</strong> ชนกับคิว ${conflict.bookingId} (${cInfo}) หรือติดเวลาเตรียมกล้อง 20 นาที`;
         alertBox.classList.remove('hidden'); submitBtn.disabled = true;
       } else {
         const extraNote = hasReflector ? ' + รีเฟลกซ์ 60cm.' : '';
-        alertBox.className = 'p-3 rounded-xl text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 flex justify-between items-center';
-        alertBox.innerHTML = `<span><strong>คิวว่างพร้อมจอง!</strong> (${startTime}-${endTime} น.${extraNote})</span><strong>${totalPrice}฿</strong>`;
+        const rangeLabel = isDaily
+          ? `${startTime} น. – คืน ${formatThaiDate(endDate)} ${endTime} น.${extraNote}`
+          : `${startTime}-${endTime} น.${extraNote}`;
+        alertBox.className = 'p-3 rounded-xl text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 flex justify-between items-center gap-2';
+        alertBox.innerHTML = `<span><strong>คิวว่างพร้อมจอง!</strong> (${rangeLabel})</span><strong class="shrink-0">${totalPrice}฿</strong>`;
         alertBox.classList.remove('hidden'); submitBtn.disabled = false;
       }
     }
@@ -816,14 +889,21 @@
 
       for (let day = 1; day <= 31; day++) {
         const dateStr = `2026-12-${String(day).padStart(2, '0')}`;
-        const isAllowed = (day >= MIN_BOOKING_DAY && day <= MAX_BOOKING_DAY);
+        const isAllowed = ALLOWED_BOOKING_DAYS.includes(day);
 
         if (!isAllowed) {
           grid.innerHTML += `<div class="py-1.5 rounded-lg text-xs flex flex-col items-center bg-creamDark/50 text-latte/60 cursor-not-allowed select-none"><span>${day}</span></div>`;
           continue;
         }
 
-        const hasBookings = allBookings.some(b => b.cameraModel === selectedCamera && b.rentDate === dateStr && b.status !== 'ยกเลิก');
+        const dayStartAbs = dateStrToAbsMins(dateStr, '00:00');
+        const dayEndAbs = dateStrToAbsMins(dateStr, '23:59');
+        const hasBookings = allBookings.some(b => {
+          if (b.cameraModel !== selectedCamera || b.status === 'ยกเลิก') return false;
+          const r = getBookingRangeAbs(b);
+          return r.startAbs <= dayEndAbs && r.endAbs >= dayStartAbs;
+        });
+
         const isSelected = dateStr === selectedCalendarDateStr;
         const style = isSelected ? 'bg-pinkDeep text-white font-bold shadow-xs' : (hasBookings ? 'bg-amber-50 border border-amber-300 text-choco font-medium' : 'bg-white border border-pinkAccent/60 text-choco font-medium hover:bg-softPink/50');
         grid.innerHTML += `<button type="button" onclick="onSelectCalendarDay('${dateStr}')" class="py-1.5 rounded-lg text-xs flex flex-col items-center transition ${style}"><span>${day}</span>${hasBookings ? `<span class="w-1 h-1 rounded-full ${isSelected ? 'bg-white' : 'bg-amber-500'} mt-0.5"></span>` : ''}</button>`;
@@ -831,7 +911,7 @@
     }
 
     function onSelectCalendarDay(dateStr) {
-      if (dateStr < MIN_DATE_STR || dateStr > MAX_DATE_STR) return;
+      if (!isAllowedDateStr(dateStr)) return;
       selectedCalendarDateStr = dateStr;
       document.getElementById('scheduleDateSelect').value = dateStr;
       document.getElementById('rentDateInput').value = dateStr;
@@ -841,17 +921,31 @@
     function renderHourlySchedule(dateStr) {
       document.getElementById('selectedDateFullHeader').textContent = formatFullThaiDate(dateStr);
       const container = document.getElementById('hourlyScheduleGrid');
-      const dayBookings = allBookings.filter(b => b.cameraModel === selectedCamera && b.rentDate === dateStr && b.status !== 'ยกเลิก');
+      const camBookings = allBookings.filter(b => b.cameraModel === selectedCamera && b.status !== 'ยกเลิก');
       let html = '';
 
       for (let hour = 8; hour <= 17; hour++) {
-        const hStart = hour * 60, hEnd = (hour + 1) * 60;
+        const hStartAbs = dateStrToAbsMins(dateStr, `${String(hour).padStart(2, '0')}:00`);
+        const hEndAbs = dateStrToAbsMins(dateStr, `${String(hour + 1).padStart(2, '0')}:00`);
         const hLabel = `${String(hour).padStart(2, '0')}:00 น.`;
-        const matched = dayBookings.filter(b => timeToMinutes(b.startTime) < hEnd && timeToMinutes(b.endTime) > hStart);
-        const preps = dayBookings.filter(b => timeToMinutes(b.endTime) < hEnd && (timeToMinutes(b.endTime) + BUFFER_MINS) > hStart);
+
+        const matched = camBookings.filter(b => {
+          const r = getBookingRangeAbs(b);
+          return r.startAbs < hEndAbs && r.endAbs > hStartAbs;
+        });
+        const preps = camBookings.filter(b => {
+          const r = getBookingRangeAbs(b);
+          return r.endAbs < hEndAbs && (r.endAbs + BUFFER_MINS) > hStartAbs;
+        });
 
         if (matched.length > 0) {
-          const info = matched.map(b => `<div><strong>[${b.bookingId}]</strong> คุณ${b.customerName || b.igAccount} (${b.startTime}-${b.endTime} น.)</div>`).join('');
+          const info = matched.map(b => {
+            const r = getBookingRangeAbs(b);
+            const timeTxt = r.isDaily
+              ? `รายวัน ${formatThaiDate(b.rentDate)} ${b.startTime} - ${formatThaiDate(addDaysToYMD(b.rentDate, 1))} ${b.endTime} น.`
+              : `${b.startTime}-${b.endTime} น.`;
+            return `<div><strong>[${b.bookingId}]</strong> คุณ${b.customerName || b.igAccount} (${timeTxt})</div>`;
+          }).join('');
           html += `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs"><div class="font-bold w-14 shrink-0">${hLabel}</div><div class="flex-grow text-rose-900">${info}</div><span class="px-2 py-0.5 rounded bg-rose-200 text-rose-900 text-[10px]">จองแล้ว</span></div>`;
         } else if (preps.length > 0) {
           html += `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs"><div class="font-bold w-14 shrink-0">${hLabel}</div><div class="flex-grow text-amber-900">⏳ เวลาเตรียมกล้อง 20 นาที</div></div>`;
@@ -874,14 +968,22 @@
     function handleReviewOrder(e) {
       e.preventDefault();
       const rentDate = document.getElementById('rentDateInput').value;
-      if (rentDate < MIN_DATE_STR || rentDate > MAX_DATE_STR) {
-        alert('เปิดให้จองเฉพาะวันที่ 20 – 25 ธันวาคม 2569 เท่านั้นค่ะ');
+      if (!isAllowedDateStr(rentDate)) {
+        alert('เปิดให้จองเฉพาะวันที่ 17–18 และ 20–25 ธันวาคม 2569 เท่านั้นค่ะ');
         return;
       }
 
       const startTime = document.getElementById('startTimeInput').value;
       const durationMins = parseInt(document.getElementById('durationInput').value, 10);
-      const endTime = minutesToTime(timeToMinutes(startTime) + durationMins);
+      const isDaily = (durationMins === 1440);
+      const endDate = isDaily ? addDaysToYMD(rentDate, 1) : rentDate;
+      const endTime = isDaily ? startTime : minutesToTime(timeToMinutes(startTime) + durationMins);
+
+      if (isDaily && !isAllowedDateStr(endDate)) {
+        alert(`ไม่สามารถจองรายวันข้ามไปวันที่ ${formatThaiDate(endDate)} ได้ค่ะ เนื่องจากวันถัดไปปิดรับจอง`);
+        return;
+      }
+
       const pkg = DURATION_PACKAGES[String(durationMins)];
       const hasReflector = document.getElementById('reflectorCheckbox').checked;
       const totalPrice = pkg.price + (hasReflector ? REFLECTOR_PRICE : 0);
@@ -891,6 +993,10 @@
 
       const finalDurationLabel = hasReflector ? `${pkg.label} + แผ่นรีเฟลกซ์ 60cm.` : pkg.label;
       const reflectorText = hasReflector ? 'รับแผ่นรีเฟลกซ์เพิ่ม (60 cm.) (+10 บาท)' : 'ไม่รับเพิ่ม';
+      const displayDate = isDaily ? `${formatThaiDate(rentDate)} – ${formatThaiDate(endDate)}` : formatThaiDate(rentDate);
+      const displayTimeRange = isDaily
+        ? `รับ ${startTime} น. – คืน ${formatThaiDate(endDate)} ${endTime} น.`
+        : `${startTime} - ${endTime} น.`;
 
       pendingOrder = {
         cameraModel: selectedCamera,
@@ -901,6 +1007,9 @@
         baseDurationLabel: pkg.label,
         reflectorText,
         hasReflector,
+        isDaily,
+        displayDate,
+        displayTimeRange,
         price: totalPrice,
         customerName: document.getElementById('customerNameInput').value.trim(),
         pickupLocation: document.getElementById('pickupLocationInput').value.trim(),
@@ -911,8 +1020,8 @@
       document.getElementById('sumCustomerName').textContent = pendingOrder.customerName;
       document.getElementById('sumPickupLocation').textContent = pendingOrder.pickupLocation;
       document.getElementById('sumCamera').textContent = pendingOrder.cameraModel;
-      document.getElementById('sumDate').textContent = formatThaiDate(pendingOrder.rentDate);
-      document.getElementById('sumTimeRange').textContent = `${pendingOrder.startTime} - ${pendingOrder.endTime} น.`;
+      document.getElementById('sumDate').textContent = pendingOrder.displayDate;
+      document.getElementById('sumTimeRange').textContent = pendingOrder.displayTimeRange;
       document.getElementById('sumDuration').textContent = pendingOrder.baseDurationLabel;
       document.getElementById('sumReflector').textContent = pendingOrder.reflectorText;
       document.getElementById('sumIg').textContent = pendingOrder.igAccount;
@@ -937,8 +1046,8 @@
           document.getElementById('sucCustomerName').textContent = pendingOrder.customerName;
           document.getElementById('sucPickupLocation').textContent = pendingOrder.pickupLocation;
           document.getElementById('sucCamera').textContent = pendingOrder.cameraModel;
-          document.getElementById('sucDate').textContent = formatThaiDate(pendingOrder.rentDate);
-          document.getElementById('sucTimeRange').textContent = `${pendingOrder.startTime} - ${pendingOrder.endTime} น.`;
+          document.getElementById('sucDate').textContent = pendingOrder.displayDate;
+          document.getElementById('sucTimeRange').textContent = pendingOrder.displayTimeRange;
           document.getElementById('sucDuration').textContent = pendingOrder.baseDurationLabel;
           document.getElementById('sucReflector').textContent = pendingOrder.reflectorText;
           document.getElementById('sucIg').textContent = pendingOrder.igAccount;
@@ -1032,6 +1141,10 @@
 
         const hasRef = String(b.durationLabel || '').includes('รีเฟลกซ์');
         const cleanDur = String(b.durationLabel || '').replace(' + แผ่นรีเฟลกซ์ 60cm.', '');
+        const r = getBookingRangeAbs(b);
+        const dateDisplay = r.isDaily
+          ? `${formatThaiDate(b.rentDate)} – ${formatThaiDate(addDaysToYMD(b.rentDate, 1))}`
+          : formatThaiDate(b.rentDate);
 
         return `
         <tr class="hover:bg-cream/50 transition">
@@ -1045,7 +1158,7 @@
           </td>
           <td class="p-2.5 align-top font-medium text-choco">${b.cameraModel}</td>
           <td class="p-2.5 align-top">
-            <div class="font-medium text-choco">${formatThaiDate(b.rentDate)}</div>
+            <div class="font-medium text-choco">${dateDisplay}</div>
             <div class="text-[11px] text-latteDark mt-0.5">${b.startTime} - ${b.endTime} น.</div>
           </td>
           <td class="p-2.5 align-top">
@@ -1088,9 +1201,14 @@
       document.getElementById('editRentDateInput').value = booking.rentDate;
       document.getElementById('editStartTimeInput').value = booking.startTime;
 
-      const durMins = timeToMinutes(booking.endTime) - timeToMinutes(booking.startTime);
-      if (DURATION_PACKAGES[String(durMins)]) {
-        document.getElementById('editDurationInput').value = String(durMins);
+      const isDaily = String(booking.durationLabel || '').includes('1 วัน') || String(booking.durationLabel || '').includes('24 ชม');
+      if (isDaily) {
+        document.getElementById('editDurationInput').value = '1440';
+      } else {
+        const durMins = timeToMinutes(booking.endTime) - timeToMinutes(booking.startTime);
+        if (DURATION_PACKAGES[String(durMins)]) {
+          document.getElementById('editDurationInput').value = String(durMins);
+        }
       }
       document.getElementById('adminEditModal').classList.replace('hidden', 'flex');
     }
@@ -1109,9 +1227,16 @@
       const hadReflector = String(existingBooking?.durationLabel || '').includes('รีเฟลกซ์');
 
       const newDate = document.getElementById('editRentDateInput').value;
+      if (!isAllowedDateStr(newDate)) {
+        alert('เปิดให้จองเฉพาะวันที่ 17–18 และ 20–25 ธันวาคม 2569 เท่านั้นค่ะ');
+        btn.disabled = false; btn.textContent = 'บันทึกการแก้ไข';
+        return;
+      }
+
       const newStartTime = document.getElementById('editStartTimeInput').value;
       const durMins = parseInt(document.getElementById('editDurationInput').value, 10);
-      const newEndTime = minutesToTime(timeToMinutes(newStartTime) + durMins);
+      const isDaily = (durMins === 1440);
+      const newEndTime = isDaily ? newStartTime : minutesToTime(timeToMinutes(newStartTime) + durMins);
       const pkg = DURATION_PACKAGES[String(durMins)];
 
       const finalDurationLabel = hadReflector ? `${pkg.label} + แผ่นรีเฟลกซ์ 60cm.` : pkg.label;
